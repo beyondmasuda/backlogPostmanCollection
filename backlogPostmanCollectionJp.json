@@ -65,9 +65,9 @@
               "disabled": false
             },
             {
-              "key": "activityTypeId[](複数指定可)",
+              "key": "activityTypeId[]",
               "value": "<数値>",
-              "description": "type(1-26) : activityTypeId[](複数指定可)",
+              "description": "type(1-26) : activityTypeId[]",
               "disabled": false
             },
             {
@@ -173,7 +173,14 @@
       "request": {
         "method": "PUT",
         "description": "# Description\r\n\r\nスペースのお知らせの情報を更新します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/update-space-notification/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/space/notification",
           "protocol": null,
@@ -196,7 +203,17 @@
           ],
           "variable": null
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "content",
+              "value": "<文字列>",
+              "description": "お知らせの内容 : content (必須)",
+              "type": "text"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -336,7 +353,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "userId",
+              "value": "",
+              "description": "ユーザーのID"
+            }
+          ]
         },
         "body": null
       },
@@ -348,7 +371,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nスペースに新しいユーザーを追加します。\nプロジェクト管理者は管理者権限のユーザを追加することは出来ません。\n新プランのスペースではこのAPIを利用できません。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/add-user/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/users",
           "protocol": null,
@@ -370,7 +400,41 @@
           ],
           "variable": null
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "userId",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "ユーザID : userId (必須)"
+            },
+            {
+              "key": "password",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "パスワード : password (必須)"
+            },
+            {
+              "key": "name",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "ハンドルネーム : name (必須)"
+            },
+            {
+              "key": "mailAddress",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "メールアドレス : mailAddress (必須)"
+            },
+            {
+              "key": "roleType",
+              "value": "<数値>",
+              "type": "text",
+              "description": "管理者(1) 一般ユーザー(2) レポーター(3) ビューワー(4) ゲストレポーター(5) ゲストビューワー(6) : roleType (必須)"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -380,7 +444,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\nユーザーの情報を更新します。\n新プランのスペースではこのAPIを利用できません。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/update-user/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/users/:userId",
           "protocol": null,
@@ -401,9 +472,43 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "userId",
+              "value": "",
+              "description": "ユーザーのID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "password",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "パスワード : password"
+            },
+            {
+              "key": "name",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "ハンドルネーム : name"
+            },
+            {
+              "key": "mailAddress",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "メールアドレス : mailAddress"
+            },
+            {
+              "key": "roleType",
+              "value": "<数値>",
+              "type": "text",
+              "description": "管理者(1) 一般ユーザー(2) レポーター(3) ビューワー(4) ゲストレポーター(5) ゲストビューワー(6) : roleType"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -434,7 +539,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "userId",
+              "value": "",
+              "description": "ユーザーのID"
+            }
+          ]
         },
         "body": null
       },
@@ -501,7 +612,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "userId",
+              "value": "",
+              "description": "ユーザーのID"
+            }
+          ]
         },
         "body": null
       },
@@ -535,9 +652,9 @@
               "disabled": false
             },
             {
-              "key": "activityTypeId[](複数指定可)",
+              "key": "activityTypeId[]",
               "value": "<数値>",
-              "description": "type(1-17) : activityTypeId[](複数指定可)",
+              "description": "type(1-17) : activityTypeId[]",
               "disabled": false
             },
             {
@@ -565,7 +682,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "userId",
+              "value": "",
+              "description": "ユーザーのID"
+            }
+          ]
         },
         "body": null
       },
@@ -623,7 +746,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "userId",
+              "value": "",
+              "description": "ユーザーのID"
+            }
+          ]
         },
         "body": null
       },
@@ -670,7 +799,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "userId",
+              "value": "",
+              "description": "ユーザーのID"
+            }
+          ]
         },
         "body": null
       },
@@ -888,7 +1023,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\n\n       warning\n           このAPIは非推奨です\n          チームの追加 をご利用ください。\n\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/add-group/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/groups",
           "protocol": null,
@@ -910,7 +1052,23 @@
           ],
           "variable": null
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "グループ名 : name (必須)"
+            },
+            {
+              "key": "members[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "グループに含めるユーザーID : members[]"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -941,7 +1099,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "groupId",
+              "value": "",
+              "description": "グループのID"
+            }
+          ]
         },
         "body": null
       },
@@ -953,9 +1117,16 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\n\n       warning\n           このAPIは非推奨です\n          チーム情報の更新 をご利用ください。\n\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/update-group/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
-          "raw": "{{BackLogUrl}}/api/v2/groups/:groupId   ",
+          "raw": "{{BackLogUrl}}/api/v2/groups/:groupId",
           "protocol": null,
           "host": [
             "{{BackLogUrl}}"
@@ -964,7 +1135,7 @@
             "api",
             "v2",
             "groups",
-            ":groupId   "
+            ":groupId"
           ],
           "query": [
             {
@@ -974,9 +1145,31 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "groupId",
+              "value": "",
+              "description": "グループのID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "グループ名 : name"
+            },
+            {
+              "key": "members[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "グループに含めるユーザーID : members[]"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1007,7 +1200,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "groupId",
+              "value": "",
+              "description": "グループのID"
+            }
+          ]
         },
         "body": null
       },
@@ -1053,7 +1252,7 @@
         "description": "# Description\r\n\r\nプロジェクト固有の課題に設定できる状態一覧を取得します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/get-status-list-of-project/",
         "header": [],
         "url": {
-          "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/statuses\n",
+          "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/statuses",
           "protocol": null,
           "host": [
             "{{BackLogUrl}}"
@@ -1063,7 +1262,7 @@
             "v2",
             "projects",
             ":projectIdOrKey",
-            "statuses\n"
+            "statuses"
           ],
           "query": [
             {
@@ -1073,7 +1272,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
         "body": null
       },
@@ -1193,7 +1398,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\n新しいプロジェクトを追加します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/add-project/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects",
           "protocol": null,
@@ -1215,7 +1427,53 @@
           ],
           "variable": null
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "プロジェクト名 : name (必須)"
+            },
+            {
+              "key": "key",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "プロジェクトキー(半角英大文字と半角数字とアンダースコアが使用できます) : key (必須)"
+            },
+            {
+              "key": "chartEnabled",
+              "value": "<真偽値>",
+              "type": "text",
+              "description": "チャートを使用するかどうか : chartEnabled (必須)"
+            },
+            {
+              "key": "projectLeaderCanEditProjectLeader",
+              "value": "<真偽値>",
+              "type": "text",
+              "description": "プロジェクト管理者も他のプロジェクト管理者を指定可能にする : projectLeaderCanEditProjectLeader"
+            },
+            {
+              "key": "subtaskingEnabled",
+              "value": "<真偽値>",
+              "type": "text",
+              "description": "親子課題を使用するかどうか : subtaskingEnabled (必須)"
+            },
+            {
+              "key": "grandchildIssueEnabled",
+              "value": "<真偽値>",
+              "description": "孫課題を使用するかどうか(親子課題の使用が前提) : grandchildIssueEnabled",
+              "type": "text"
+            },
+            {
+              "key": "textFormattingRule",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "テキスト整形のルール backlog または markdown : textFormattingRule (必須)"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1246,7 +1504,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
         "body": null
       },
@@ -1258,7 +1522,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\nプロジェクトの情報を更新します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/update-project/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey",
           "protocol": null,
@@ -1279,9 +1550,67 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "プロジェクト名 : name"
+            },
+            {
+              "key": "key",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "プロジェクトキー : key"
+            },
+            {
+              "key": "chartEnabled",
+              "value": "<真偽値>",
+              "type": "text",
+              "description": "チャートを使用するかどうか : chartEnabled"
+            },
+            {
+              "key": "subtaskingEnabled",
+              "value": "<真偽値>",
+              "type": "text",
+              "description": "親子課題を使用するかどうか : subtaskingEnabled"
+            },
+            {
+              "key": "grandchildIssueEnabled",
+              "value": "<真偽値>",
+              "description": "孫課題を使用するかどうか(親子課題の使用が前提) : grandchildIssueEnabled",
+              "type": "text"
+            },
+            {
+              "key": "projectLeaderCanEditProjectLeader",
+              "value": "<真偽値>",
+              "type": "text",
+              "description": "プロジェクト管理者も他のプロジェクト管理者を指定可能にする : projectLeaderCanEditProjectLeader"
+            },
+            {
+              "key": "textFormattingRule",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "テキスト整形のルール backlog または markdown : textFormattingRule"
+            },
+            {
+              "key": "archived",
+              "value": "<真偽値>",
+              "type": "text",
+              "description": "プロジェクトの一覧に表示するかどうか : archived"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1312,7 +1641,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
         "body": null
       },
@@ -1346,7 +1681,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
         "body": null
       },
@@ -1380,9 +1721,9 @@
               "disabled": false
             },
             {
-              "key": "activityTypeId[](複数指定可)",
+              "key": "activityTypeId[]",
               "value": "<数値>",
-              "description": "type(1-26) : activityTypeId[](複数指定可)",
+              "description": "type(1-26) : activityTypeId[]",
               "disabled": false
             },
             {
@@ -1410,7 +1751,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
         "body": null
       },
@@ -1422,7 +1769,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nプロジェクトにユーザーを追加します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/add-project-user/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/users",
           "protocol": null,
@@ -1444,9 +1798,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "userId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "追加するユーザーのID : userId"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1484,7 +1854,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
         "body": null
       },
@@ -1496,7 +1872,14 @@
       "request": {
         "method": "DELETE",
         "description": "# Description\r\n\r\nプロジェクトからユーザーを削除します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/delete-project-user/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/users",
           "protocol": null,
@@ -1518,9 +1901,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "userId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "削除するユーザーのID : userId"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1530,7 +1929,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nプロジェクトユーザーにプロジェクト管理者権限を追加します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/add-project-administrator/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/administrators",
           "protocol": null,
@@ -1552,9 +1958,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "userId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "追加するユーザーのID : userId"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1586,7 +2008,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
         "body": null
       },
@@ -1598,7 +2026,14 @@
       "request": {
         "method": "DELETE",
         "description": "# Description\r\n\r\nプロジェクトユーザーからプロジェクト管理者権限を削除します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/delete-project-administrator/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/administrators",
           "protocol": null,
@@ -1620,9 +2055,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "userId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "削除するユーザーのID : userId"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1632,9 +2083,16 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nプロジェクトに状態を追加します。\n1プロジェクトにつき8個まで状態を追加できます。 標準の4つの状態と合わせると、合計12個の状態を設定できます。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/add-status/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
-          "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/statuses\n",
+          "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/statuses",
           "protocol": null,
           "host": [
             "{{BackLogUrl}}"
@@ -1644,7 +2102,7 @@
             "v2",
             "projects",
             ":projectIdOrKey",
-            "statuses\n"
+            "statuses"
           ],
           "query": [
             {
@@ -1654,9 +2112,31 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "状態の名前 : name (必須)"
+            },
+            {
+              "key": "color",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "状態の背景色：以下から指定”#ea2c00””#e87758””#e07b9a””#868cb7””#3b9dbd””#4caf93””#b0be3c””#eda62a””#f42858””#393939” : color (必須)"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1666,7 +2146,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\n追加した状態の情報を更新します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/update-status/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/statuses/:id",
           "protocol": null,
@@ -1689,9 +2176,36 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "対象のID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "状態の名前 : name"
+            },
+            {
+              "key": "color",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "状態の背景色；以下から指定”#ea2c00””#e87758””#e07b9a””#868cb7””#3b9dbd””#4caf93””#b0be3c””#eda62a””#f42858””#393939” : color"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1701,7 +2215,14 @@
       "request": {
         "method": "DELETE",
         "description": "# Description\r\n\r\nプロジェクトから状態を削除します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/delete-status/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/statuses/:id",
           "protocol": null,
@@ -1724,9 +2245,30 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "対象のID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "substituteStatusId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "紐づく課題を付け替える先の状態のID。削除対象の状態が設定されている課題がある場合、このパラメーターで指定した状態へ一括変更します。 : substituteStatusId (必須)"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1736,9 +2278,16 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\n状態の表示順を変更します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/update-order-of-status/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
-          "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/statuses/updateDisplayOrder\n",
+          "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/statuses/updateDisplayOrder",
           "protocol": null,
           "host": [
             "{{BackLogUrl}}"
@@ -1749,7 +2298,7 @@
             "projects",
             ":projectIdOrKey",
             "statuses",
-            "updateDisplayOrder\n"
+            "updateDisplayOrder"
           ],
           "query": [
             {
@@ -1759,9 +2308,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "statusId[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "表示順に並べた、状態のIDのリスト。そのプロジェクトで使える全ての状態を渡してください。表示順には以下の制限があります未対応は先頭にあること完了は末尾にあること処理中は処理済みよりも前にあること : statusId[]"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1793,7 +2358,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
         "body": null
       },
@@ -1805,7 +2376,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nプロジェクトに種別を追加します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/add-issue-type/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/issueTypes",
           "protocol": null,
@@ -1827,9 +2405,43 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "種別の名前 : name (必須)"
+            },
+            {
+              "key": "color",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "種別の背景色：以下から指定”#e30000””#990000””#934981””#814fbc””#2779ca””#007e9a””#7ea800””#ff9200””#ff3265””#666665” : color (必須)"
+            },
+            {
+              "key": "templateSummary",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "課題テンプレートの件名 : templateSummary"
+            },
+            {
+              "key": "templateDescription",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "課題テンプレートの詳細 : templateDescription"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1839,7 +2451,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\n種別の情報を更新します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/update-issue-type/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/issueTypes/:id",
           "protocol": null,
@@ -1862,9 +2481,48 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "対象のID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "種別の名前 : name"
+            },
+            {
+              "key": "color",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "種別の背景色 : color"
+            },
+            {
+              "key": "templateSummary",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "課題テンプレートの件名 : templateSummary"
+            },
+            {
+              "key": "templateDescription",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "課題テンプレートの詳細 : templateDescription"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1874,7 +2532,14 @@
       "request": {
         "method": "DELETE",
         "description": "# Description\r\n\r\nプロジェクトから種別を削除します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/delete-issue-type/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/issueTypes/:id",
           "protocol": null,
@@ -1897,9 +2562,30 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "対象のID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "substituteIssueTypeId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "紐づく課題を付け替える先の種別のID : substituteIssueTypeId (必須)"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1931,7 +2617,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
         "body": null
       },
@@ -1943,7 +2635,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nプロジェクトにカテゴリーを追加します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/add-category/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/categories",
           "protocol": null,
@@ -1965,9 +2664,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "カテゴリーの名前 : name (必須)"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1977,7 +2692,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\nカテゴリーの情報を更新します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/update-category/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/categories/:id",
           "protocol": null,
@@ -2000,9 +2722,30 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "対象のID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "カテゴリーの名前 : name"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -2035,7 +2778,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "対象のID"
+            }
+          ]
         },
         "body": null
       },
@@ -2069,7 +2823,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
         "body": null
       },
@@ -2081,7 +2841,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nプロジェクトにバージョン(マイルストーン)を追加します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/add-version-milestone/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/versions",
           "protocol": null,
@@ -2103,9 +2870,43 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "バージョンの名前 : name (必須)"
+            },
+            {
+              "key": "description",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "バージョンの説明 : description"
+            },
+            {
+              "key": "startDate",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "バージョンの開始日 (yyyy-MM-dd) : startDate"
+            },
+            {
+              "key": "releaseDueDate",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "バージョンのリリース予定日 (yyyy-MM-dd) : releaseDueDate"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -2115,7 +2916,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\nバージョン(マイルストーン)の情報を更新します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/update-version-milestone/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/versions/:id",
           "protocol": null,
@@ -2138,9 +2946,54 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "対象のID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "バージョンの名前 : name (必須)"
+            },
+            {
+              "key": "description",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "バージョンの説明 : description"
+            },
+            {
+              "key": "startDate",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "バージョンの開始日 (yyyy-MM-dd) : startDate"
+            },
+            {
+              "key": "releaseDueDate",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "バージョンのリリース予定日 (yyyy-MM-dd) : releaseDueDate"
+            },
+            {
+              "key": "archived",
+              "value": "<真偽値>",
+              "type": "text",
+              "description": "プロジェクトホームに表示しない場合はtrue : archived"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -2173,7 +3026,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "対象のID"
+            }
+          ]
         },
         "body": null
       },
@@ -2207,7 +3071,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
         "body": null
       },
@@ -2219,7 +3089,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nプロジェクトに新しいカスタム属性を追加します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/add-custom-field/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/customFields",
           "protocol": null,
@@ -2241,9 +3118,119 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "typeId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "カスタム属性の形式1: 文字列2: 文章3: 数値4: 日付5: 単一リスト6: 複数リスト7: チェックボックス8: ラジオ : typeId (必須)"
+            },
+            {
+              "key": "name",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "カスタム属性の名前 : name (必須)"
+            },
+            {
+              "key": "applicableIssueTypes[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "カスタム属性を有効にする種別ID空の場合、すべての課題種別で有効 : applicableIssueTypes[]"
+            },
+            {
+              "key": "description",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "カスタム属性の説明 : description"
+            },
+            {
+              "key": "required",
+              "value": "<真偽値>",
+              "type": "text",
+              "description": "必須な属性とする場合はtrue : required"
+            },
+            {
+              "key": "min",
+              "value": "<文字列>",
+              "description": "最小値(数値: 数値 / 日付: yyyy-MM-dd) ※数値・日付属性のみ : min",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "max",
+              "value": "<文字列>",
+              "description": "最大値(数値: 数値 / 日付: yyyy-MM-dd) ※数値・日付属性のみ : max",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "initialValue",
+              "value": "<数値>",
+              "description": "初期値 ※数値属性のみ : initialValue",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "unit",
+              "value": "<文字列>",
+              "description": "単位 ※数値属性のみ : unit",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "initialValueType",
+              "value": "<数値>",
+              "description": "初期値の種類 1: 今日 2: 今日+initialShift 3: initialDate ※日付属性のみ : initialValueType",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "initialDate",
+              "value": "<文字列>",
+              "description": "初期値の日付(yyyy-MM-dd) ※日付属性のみ : initialDate",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "initialShift",
+              "value": "<数値>",
+              "description": "初期値の日付のずれ(日数) ※日付属性のみ : initialShift",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "items[]",
+              "value": "<文字列>",
+              "description": "リスト項目(複数指定可) ※リスト属性のみ : items[]",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "allowInput",
+              "value": "<真偽値>",
+              "description": "その他の入力を許可するか ※リスト属性のみ : allowInput",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "allowAddItem",
+              "value": "<真偽値>",
+              "description": "項目の追加を許可するか ※リスト属性のみ : allowAddItem",
+              "disabled": true,
+              "type": "text"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -2253,7 +3240,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\nカスタム属性を更新します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/update-custom-field/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/customFields/:id",
           "protocol": null,
@@ -2276,9 +3270,118 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "対象のID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "カスタム属性の名前 : name"
+            },
+            {
+              "key": "applicableIssueTypes[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "カスタム属性を有効にする種別ID空の場合、すべての課題種別で有効 : applicableIssueTypes[]"
+            },
+            {
+              "key": "description",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "カスタム属性の説明 : description"
+            },
+            {
+              "key": "required",
+              "value": "<真偽値>",
+              "type": "text",
+              "description": "必須な属性とする場合はtrue : required"
+            },
+            {
+              "key": "min",
+              "value": "<文字列>",
+              "description": "最小値(数値: 数値 / 日付: yyyy-MM-dd) ※数値・日付属性のみ : min",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "max",
+              "value": "<文字列>",
+              "description": "最大値(数値: 数値 / 日付: yyyy-MM-dd) ※数値・日付属性のみ : max",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "initialValue",
+              "value": "<数値>",
+              "description": "初期値 ※数値属性のみ : initialValue",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "unit",
+              "value": "<文字列>",
+              "description": "単位 ※数値属性のみ : unit",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "initialValueType",
+              "value": "<数値>",
+              "description": "初期値の種類 1: 今日 2: 今日+initialShift 3: initialDate ※日付属性のみ : initialValueType",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "initialDate",
+              "value": "<文字列>",
+              "description": "初期値の日付(yyyy-MM-dd) ※日付属性のみ : initialDate",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "initialShift",
+              "value": "<数値>",
+              "description": "初期値の日付のずれ(日数) ※日付属性のみ : initialShift",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "items[]",
+              "value": "<文字列>",
+              "description": "リスト項目(複数指定可) ※リスト属性のみ : items[]",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "allowInput",
+              "value": "<真偽値>",
+              "description": "その他の入力を許可するか ※リスト属性のみ : allowInput",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "allowAddItem",
+              "value": "<真偽値>",
+              "description": "項目の追加を許可するか ※リスト属性のみ : allowAddItem",
+              "disabled": true,
+              "type": "text"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -2311,7 +3414,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "対象のID"
+            }
+          ]
         },
         "body": null
       },
@@ -2323,7 +3437,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\n選択リスト形式のカスタム属性のリスト項目を追加します。\n「課題の追加/編集時に選択肢を追加できる」の設定が無効な場合は管理者権限のユーザーのみ呼び出せます。\n指定されたカスタム属性が選択リスト形式でない場合はエラーになります。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/add-list-item-for-list-type-custom-field/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/customFields/:id/items",
           "protocol": null,
@@ -2347,9 +3468,30 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "対象のID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "リスト項目の名前 : name"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -2359,7 +3501,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\n選択リスト形式のカスタム属性のリスト項目を更新します。\n指定されたカスタム属性が選択リスト形式でない場合はエラーになります。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/update-list-item-for-list-type-custom-field/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/customFields/:id/items/:itemId",
           "protocol": null,
@@ -2384,9 +3533,35 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "対象のID"
+            },
+            {
+              "key": "itemId",
+              "value": "",
+              "description": "リスト項目のID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "リスト項目の名前 : name"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -2421,7 +3596,23 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "対象のID"
+            },
+            {
+              "key": "itemId",
+              "value": "",
+              "description": "リスト項目のID"
+            }
+          ]
         },
         "body": null
       },
@@ -2475,7 +3666,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "path",
+              "value": "",
+              "description": "ディレクトリのパス"
+            }
+          ]
         },
         "body": null
       },
@@ -2510,7 +3712,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "sharedFileId",
+              "value": "",
+              "description": "共有ファイルのID"
+            }
+          ]
         },
         "body": null
       },
@@ -2544,7 +3757,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
         "body": null
       },
@@ -2578,7 +3797,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
         "body": null
       },
@@ -2590,7 +3815,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nWebhookを追加します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/add-webhook/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/webhooks",
           "protocol": null,
@@ -2612,9 +3844,49 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "名前 : name"
+            },
+            {
+              "key": "description",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "詳細 : description"
+            },
+            {
+              "key": "hookUrl",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "hook URL : hookUrl"
+            },
+            {
+              "key": "allEvent",
+              "value": "<真偽値>",
+              "type": "text",
+              "description": "全てのイベントを通知 : allEvent"
+            },
+            {
+              "key": "activityTypeIds[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "通知するイベントのID : activityTypeIds[]"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -2647,7 +3919,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "webhookId",
+              "value": "",
+              "description": "WebhookのID"
+            }
+          ]
         },
         "body": null
       },
@@ -2659,7 +3942,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\nWebhookの情報を更新します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/update-webhook/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/webhooks/:webhookId",
           "protocol": null,
@@ -2682,9 +3972,54 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "webhookId",
+              "value": "",
+              "description": "WebhookのID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "名前 : name"
+            },
+            {
+              "key": "description",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "詳細 : description"
+            },
+            {
+              "key": "hookUrl",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "hook URL : hookUrl"
+            },
+            {
+              "key": "allEvent",
+              "value": "<真偽値>",
+              "type": "text",
+              "description": "全てのイベントを通知 : allEvent"
+            },
+            {
+              "key": "activityTypeIds[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "通知するイベントのID : activityTypeIds[]"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -2717,7 +4052,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "webhookId",
+              "value": "",
+              "description": "WebhookのID"
+            }
+          ]
         },
         "body": null
       },
@@ -2749,69 +4095,69 @@
               "disabled": false
             },
             {
-              "key": "projectId[](複数指定可)",
+              "key": "projectId[]",
               "value": "<数値>",
-              "description": "プロジェクトのID : projectId[](複数指定可)",
+              "description": "プロジェクトのID : projectId[]",
               "disabled": false
             },
             {
-              "key": "issueTypeId[](複数指定可)",
+              "key": "issueTypeId[]",
               "value": "<数値>",
-              "description": "種別のID : issueTypeId[](複数指定可)",
+              "description": "種別のID : issueTypeId[]",
               "disabled": false
             },
             {
-              "key": "categoryId[](複数指定可)",
+              "key": "categoryId[]",
               "value": "<数値>",
-              "description": "カテゴリーのID : categoryId[](複数指定可)",
+              "description": "カテゴリーのID : categoryId[]",
               "disabled": false
             },
             {
-              "key": "versionId[](複数指定可)",
+              "key": "versionId[]",
               "value": "<数値>",
-              "description": "発生バージョンのID : versionId[](複数指定可)",
+              "description": "発生バージョンのID : versionId[]",
               "disabled": false
             },
             {
-              "key": "milestoneId[](複数指定可)",
+              "key": "milestoneId[]",
               "value": "<数値>",
-              "description": "マイルストーンのID : milestoneId[](複数指定可)",
+              "description": "マイルストーンのID : milestoneId[]",
               "disabled": false
             },
             {
-              "key": "statusId[](複数指定可)",
+              "key": "statusId[]",
               "value": "<数値>",
-              "description": "状態のIDプロジェクト毎の状態一覧のAPI : statusId[](複数指定可)",
+              "description": "状態のIDプロジェクト毎の状態一覧のAPI : statusId[]",
               "disabled": false
             },
             {
-              "key": "priorityId[](複数指定可)",
+              "key": "priorityId[]",
               "value": "<数値>",
-              "description": "優先度のID : priorityId[](複数指定可)",
+              "description": "優先度のID : priorityId[]",
               "disabled": false
             },
             {
-              "key": "assigneeId[](複数指定可)",
+              "key": "assigneeId[]",
               "value": "<数値>",
-              "description": "担当者のID : assigneeId[](複数指定可)",
+              "description": "担当者のID : assigneeId[]",
               "disabled": false
             },
             {
-              "key": "createdUserId[](複数指定可)",
+              "key": "createdUserId[]",
               "value": "<数値>",
-              "description": "登録者のID : createdUserId[](複数指定可)",
+              "description": "登録者のID : createdUserId[]",
               "disabled": false
             },
             {
-              "key": "resolutionId[](複数指定可)",
+              "key": "resolutionId[]",
               "value": "<数値>",
-              "description": "完了理由のID : resolutionId[](複数指定可)",
+              "description": "完了理由のID : resolutionId[]",
               "disabled": false
             },
             {
               "key": "parentChild",
               "value": "<数値>",
-              "description": "親子課題の条件0: すべて1: 子課題以外2: 子課題3: 親課題でも子課題でもない課題4: 親課題 : parentChild",
+              "description": "親子課題の条件 0: すべて 1: 子課題以外 2: 子課題または孫課題 3: 親課題でも子課題でもない課題 4: 子課題を持つ課題 5: 孫課題のみ 6: 子課題のみ(孫課題を除く) 7: 最上位の課題のみ 8: 孫課題以外 9: 最上位の課題以外 10: 末端の課題のみ : parentChild",
               "disabled": false
             },
             {
@@ -2848,6 +4194,12 @@
               "key": "count",
               "value": "<数値>",
               "description": "取得上限(1-100)  指定が無い場合は20 : count",
+              "disabled": false
+            },
+            {
+              "key": "expand[]",
+              "value": "<文字列>",
+              "description": "追加で取得する情報 “childIssueSummary”: 子課題の集計 : expand[]",
               "disabled": false
             },
             {
@@ -2899,15 +4251,21 @@
               "disabled": false
             },
             {
-              "key": "id[](複数指定可)",
-              "value": "<数値>",
-              "description": "課題のID : id[](複数指定可)",
+              "key": "hasDueDate",
+              "value": "<真偽値>",
+              "description": "falseの場合は期限日が未設定の課題を返します : hasDueDate",
               "disabled": false
             },
             {
-              "key": "parentIssueId[](複数指定可)",
+              "key": "id[]",
               "value": "<数値>",
-              "description": "親課題のID : parentIssueId[](複数指定可)",
+              "description": "課題のID : id[]",
+              "disabled": false
+            },
+            {
+              "key": "parentIssueId[]",
+              "value": "<数値>",
+              "description": "親課題のID : parentIssueId[]",
               "disabled": false
             },
             {
@@ -2950,69 +4308,69 @@
               "disabled": false
             },
             {
-              "key": "projectId[](複数指定可)",
+              "key": "projectId[]",
               "value": "<数値>",
-              "description": "プロジェクトのID : projectId[](複数指定可)",
+              "description": "プロジェクトのID : projectId[]",
               "disabled": false
             },
             {
-              "key": "issueTypeId[](複数指定可)",
+              "key": "issueTypeId[]",
               "value": "<数値>",
-              "description": "種別のID : issueTypeId[](複数指定可)",
+              "description": "種別のID : issueTypeId[]",
               "disabled": false
             },
             {
-              "key": "categoryId[](複数指定可)",
+              "key": "categoryId[]",
               "value": "<数値>",
-              "description": "カテゴリーのID : categoryId[](複数指定可)",
+              "description": "カテゴリーのID : categoryId[]",
               "disabled": false
             },
             {
-              "key": "versionId[](複数指定可)",
+              "key": "versionId[]",
               "value": "<数値>",
-              "description": "発生バージョンのID : versionId[](複数指定可)",
+              "description": "発生バージョンのID : versionId[]",
               "disabled": false
             },
             {
-              "key": "milestoneId[](複数指定可)",
+              "key": "milestoneId[]",
               "value": "<数値>",
-              "description": "マイルストーンのID : milestoneId[](複数指定可)",
+              "description": "マイルストーンのID : milestoneId[]",
               "disabled": false
             },
             {
-              "key": "statusId[](複数指定可)",
+              "key": "statusId[]",
               "value": "<数値>",
-              "description": "状態のID : statusId[](複数指定可)",
+              "description": "状態のID : statusId[]",
               "disabled": false
             },
             {
-              "key": "priorityId[](複数指定可)",
+              "key": "priorityId[]",
               "value": "<数値>",
-              "description": "優先度のID : priorityId[](複数指定可)",
+              "description": "優先度のID : priorityId[]",
               "disabled": false
             },
             {
-              "key": "assigneeId[](複数指定可)",
+              "key": "assigneeId[]",
               "value": "<数値>",
-              "description": "担当者のID : assigneeId[](複数指定可)",
+              "description": "担当者のID : assigneeId[]",
               "disabled": false
             },
             {
-              "key": "createdUserId[](複数指定可)",
+              "key": "createdUserId[]",
               "value": "<数値>",
-              "description": "登録者のID : createdUserId[](複数指定可)",
+              "description": "登録者のID : createdUserId[]",
               "disabled": false
             },
             {
-              "key": "resolutionId[](複数指定可)",
+              "key": "resolutionId[]",
               "value": "<数値>",
-              "description": "完了理由のID : resolutionId[](複数指定可)",
+              "description": "完了理由のID : resolutionId[]",
               "disabled": false
             },
             {
               "key": "parentChild",
               "value": "<数値>",
-              "description": "親子課題の条件0: すべて1: 子課題以外2: 子課題3: 親課題でも子課題でもない課題4: 親課題 : parentChild",
+              "description": "親子課題の条件 0: すべて 1: 子課題以外 2: 子課題または孫課題 3: 親課題でも子課題でもない課題 4: 子課題を持つ課題 5: 孫課題のみ 6: 子課題のみ(孫課題を除く) 7: 最上位の課題のみ 8: 孫課題以外 9: 最上位の課題以外 10: 末端の課題のみ : parentChild",
               "disabled": false
             },
             {
@@ -3100,15 +4458,21 @@
               "disabled": false
             },
             {
-              "key": "id[](複数指定可)",
-              "value": "<数値>",
-              "description": "課題のID : id[](複数指定可)",
+              "key": "hasDueDate",
+              "value": "<真偽値>",
+              "description": "falseの場合は期限日が未設定の課題を返します : hasDueDate",
               "disabled": false
             },
             {
-              "key": "parentIssueId[](複数指定可)",
+              "key": "id[]",
               "value": "<数値>",
-              "description": "親課題のID : parentIssueId[](複数指定可)",
+              "description": "課題のID : id[]",
+              "disabled": false
+            },
+            {
+              "key": "parentIssueId[]",
+              "value": "<数値>",
+              "description": "親課題のID : parentIssueId[]",
               "disabled": false
             },
             {
@@ -3130,7 +4494,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\n新しい課題を追加します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/add-issue/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/issues",
           "protocol": null,
@@ -3152,7 +4523,107 @@
           ],
           "variable": null
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "projectId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "課題を登録するプロジェクトのID : projectId (必須)"
+            },
+            {
+              "key": "summary",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "課題の件名 : summary (必須)"
+            },
+            {
+              "key": "parentIssueId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "課題の親課題のID : parentIssueId"
+            },
+            {
+              "key": "description",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "課題の詳細 : description"
+            },
+            {
+              "key": "startDate",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "課題の開始日 (yyyy-MM-dd) : startDate"
+            },
+            {
+              "key": "dueDate",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "課題の期限日 (yyyy-MM-dd) : dueDate"
+            },
+            {
+              "key": "estimatedHours",
+              "value": "<数値>",
+              "type": "text",
+              "description": "課題の予定時間 : estimatedHours"
+            },
+            {
+              "key": "actualHours",
+              "value": "<数値>",
+              "type": "text",
+              "description": "課題の実績時間 : actualHours"
+            },
+            {
+              "key": "issueTypeId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "課題の種別のID : issueTypeId (必須)"
+            },
+            {
+              "key": "categoryId[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "課題のカテゴリーのID : categoryId[]"
+            },
+            {
+              "key": "versionId[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "課題の発生バージョンのID : versionId[]"
+            },
+            {
+              "key": "milestoneId[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "課題のマイルストーンのID : milestoneId[]"
+            },
+            {
+              "key": "priorityId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "課題の優先度のID : priorityId (必須)"
+            },
+            {
+              "key": "assigneeId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "課題の担当者のID : assigneeId"
+            },
+            {
+              "key": "notifiedUserId[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "課題の登録の通知を受け取るユーザーのID : notifiedUserId[]"
+            },
+            {
+              "key": "attachmentId[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "添付ファイルの送信APIが返すID : attachmentId[]"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -3181,9 +4652,21 @@
               "value": "{{ApiKey}}",
               "description": null,
               "disabled": false
+            },
+            {
+              "key": "expand[]",
+              "value": "<文字列>",
+              "description": "追加で取得する情報 “childIssueSummary”: 子課題の集計 : expand[]",
+              "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "課題のID または 課題キー"
+            }
+          ]
         },
         "body": null
       },
@@ -3195,7 +4678,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\n課題の情報を更新します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/update-issue/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/issues/:issueIdOrKey",
           "protocol": null,
@@ -3216,9 +4706,127 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "課題のID または 課題キー"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "summary",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "課題の件名 : summary"
+            },
+            {
+              "key": "parentIssueId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "課題の親課題のID : parentIssueId"
+            },
+            {
+              "key": "description",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "課題の詳細 : description"
+            },
+            {
+              "key": "statusId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "状態のID : statusId"
+            },
+            {
+              "key": "resolutionId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "完了理由のID : resolutionId"
+            },
+            {
+              "key": "startDate",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "課題の開始日 (yyyy-MM-dd) : startDate"
+            },
+            {
+              "key": "dueDate",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "課題の期限日 (yyyy-MM-dd) : dueDate"
+            },
+            {
+              "key": "estimatedHours",
+              "value": "<数値>",
+              "type": "text",
+              "description": "課題の予定時間 : estimatedHours"
+            },
+            {
+              "key": "actualHours",
+              "value": "<数値>",
+              "type": "text",
+              "description": "課題の実績時間 : actualHours"
+            },
+            {
+              "key": "issueTypeId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "課題の種別のID : issueTypeId"
+            },
+            {
+              "key": "categoryId[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "課題のカテゴリーのID : categoryId[]"
+            },
+            {
+              "key": "versionId[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "課題の発生バージョンのID : versionId[]"
+            },
+            {
+              "key": "milestoneId[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "課題のマイルストーンのID : milestoneId[]"
+            },
+            {
+              "key": "priorityId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "課題の優先度のID : priorityId"
+            },
+            {
+              "key": "assigneeId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "課題の担当者のID : assigneeId"
+            },
+            {
+              "key": "notifiedUserId[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "課題の登録の通知を受け取るユーザーのID : notifiedUserId[]"
+            },
+            {
+              "key": "attachmentId[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "添付ファイルの送信APIが返すID : attachmentId[]"
+            },
+            {
+              "key": "comment",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "コメント : comment"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -3249,7 +4857,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "課題のID または 課題キー"
+            }
+          ]
         },
         "body": null
       },
@@ -3307,7 +4921,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "課題のID または 課題キー"
+            }
+          ]
         },
         "body": null
       },
@@ -3319,7 +4939,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\n課題に新しいコメントを追加します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/add-comment/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/issues/:issueIdOrKey/comments",
           "protocol": null,
@@ -3341,9 +4968,37 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "課題のID または 課題キー"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "content",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "コメントの本文 : content (必須)"
+            },
+            {
+              "key": "notifiedUserId[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "コメント登録の通知を受け取るユーザーID : notifiedUserId[]"
+            },
+            {
+              "key": "attachmentId[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "添付ファイルの送信APIが返すID : attachmentId[]"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -3376,7 +5031,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "課題のID または 課題キー"
+            }
+          ]
         },
         "body": null
       },
@@ -3411,7 +5072,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "課題のID または 課題キー"
+            },
+            {
+              "key": "commentId",
+              "value": "",
+              "description": "コメントのID"
+            }
+          ]
         },
         "body": null
       },
@@ -3421,43 +5093,8 @@
       "name": "課題コメントの削除",
       "description": null,
       "request": {
-        "method": "DELETE\n",
+        "method": "DELETE",
         "description": "# Description\r\n\r\n課題コメントを削除します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/delete-comment/",
-        "header": [],
-        "url": {
-          "raw": "{{BackLogUrl}}/api/v2/issues/:issueIdOrKey/comments/:commentId\n",
-          "protocol": null,
-          "host": [
-            "{{BackLogUrl}}"
-          ],
-          "path": [
-            "api",
-            "v2",
-            "issues",
-            ":issueIdOrKey",
-            "comments",
-            ":commentId\n"
-          ],
-          "query": [
-            {
-              "key": "apiKey",
-              "value": "{{ApiKey}}",
-              "description": null,
-              "disabled": false
-            }
-          ],
-          "variable": null
-        },
-        "body": null
-      },
-      "response": null
-    },
-    {
-      "name": "課題コメント情報の更新",
-      "description": null,
-      "request": {
-        "method": "PATCH",
-        "description": "# Description\r\n\r\n課題コメントの情報を更新します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/update-comment/",
         "header": [],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/issues/:issueIdOrKey/comments/:commentId",
@@ -3481,9 +5118,83 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "課題のID または 課題キー"
+            },
+            {
+              "key": "commentId",
+              "value": "",
+              "description": "コメントのID"
+            }
+          ]
         },
         "body": null
+      },
+      "response": null
+    },
+    {
+      "name": "課題コメント情報の更新",
+      "description": null,
+      "request": {
+        "method": "PATCH",
+        "description": "# Description\r\n\r\n課題コメントの情報を更新します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/update-comment/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/issues/:issueIdOrKey/comments/:commentId",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "issues",
+            ":issueIdOrKey",
+            "comments",
+            ":commentId"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "課題のID または 課題キー"
+            },
+            {
+              "key": "commentId",
+              "value": "",
+              "description": "コメントのID"
+            }
+          ]
+        },
+        "body": {
+          "urlencoded": [
+            {
+              "key": "content",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "コメントの本文 : content"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -3517,7 +5228,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "課題のID または 課題キー"
+            },
+            {
+              "key": "commentId",
+              "value": "",
+              "description": "コメントのID"
+            }
+          ]
         },
         "body": null
       },
@@ -3529,7 +5251,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nコメントにお知らせを追加します\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/add-comment-notification/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/issues/:issueIdOrKey/comments/:commentId/notifications",
           "protocol": null,
@@ -3553,9 +5282,30 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "課題のID または 課題キー"
+            },
+            {
+              "key": "commentId",
+              "value": "",
+              "description": "コメントのID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "notifiedUserId[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "課題の登録の通知を受け取るユーザーのID : notifiedUserId[]"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -3587,7 +5337,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "課題のID または 課題キー"
+            }
+          ]
         },
         "body": null
       },
@@ -3622,7 +5378,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "課題のID または 課題キー"
+            },
+            {
+              "key": "attachmentId",
+              "value": "",
+              "description": "添付ファイルのID"
+            }
+          ]
         },
         "body": null
       },
@@ -3657,7 +5424,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "課題のID または 課題キー"
+            },
+            {
+              "key": "attachmentId",
+              "value": "",
+              "description": "添付ファイルのID"
+            }
+          ]
         },
         "body": null
       },
@@ -3691,7 +5469,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "課題のID または 課題キー"
+            }
+          ]
         },
         "body": null
       },
@@ -3725,7 +5509,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "課題のID または 課題キー"
+            }
+          ]
         },
         "body": null
       },
@@ -3737,7 +5527,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\n課題に共有ファイルをリンクします。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/link-shared-files-to-issue/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/issues/:issueIdOrKey/sharedFiles",
           "protocol": null,
@@ -3759,9 +5556,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "課題のID または 課題キー"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "fileId[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "共有ファイルのID : fileId[] (必須)"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -3794,7 +5607,161 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "課題のID または 課題キー"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "対象のID"
+            }
+          ]
+        },
+        "body": null
+      },
+      "response": null
+    },
+    {
+      "name": "関連課題一覧の取得",
+      "description": null,
+      "request": {
+        "method": "GET",
+        "description": "# Description\r\n\r\n課題に関連付けられた関連課題の一覧を取得します。\r\n\r\n# Reference Url\r\n\r\n公式リファレンス未掲載 (Nulab 公式クライアント backlog-js の実装に準拠)",
+        "header": [],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/issues/:issueIdOrKey/relatedIssues",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "issues",
+            ":issueIdOrKey",
+            "relatedIssues"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "課題のID または 課題キー"
+            }
+          ]
+        },
+        "body": null
+      },
+      "response": null
+    },
+    {
+      "name": "関連課題の追加",
+      "description": null,
+      "request": {
+        "method": "POST",
+        "description": "# Description\r\n\r\n課題に関連課題を追加します。\r\n\r\n# Reference Url\r\n\r\n公式リファレンス未掲載 (Nulab 公式クライアント backlog-js の実装に準拠)",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/issues/:issueIdOrKey/relatedIssues",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "issues",
+            ":issueIdOrKey",
+            "relatedIssues"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "課題のID または 課題キー"
+            }
+          ]
+        },
+        "body": {
+          "urlencoded": [
+            {
+              "key": "targetIssueId",
+              "value": "<数値>",
+              "description": "関連付ける課題のID : targetIssueId (必須)",
+              "type": "text"
+            }
+          ],
+          "mode": "urlencoded"
+        }
+      },
+      "response": null
+    },
+    {
+      "name": "関連課題の削除",
+      "description": null,
+      "request": {
+        "method": "DELETE",
+        "description": "# Description\r\n\r\n課題から関連課題を削除します。\r\n\r\n# Reference Url\r\n\r\n公式リファレンス未掲載 (Nulab 公式クライアント backlog-js の実装に準拠)",
+        "header": [],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/issues/:issueIdOrKey/relatedIssues/:relatedIssueId",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "issues",
+            ":issueIdOrKey",
+            "relatedIssues",
+            ":relatedIssueId"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "課題のID または 課題キー"
+            },
+            {
+              "key": "relatedIssueId",
+              "value": "",
+              "description": "関連課題の課題ID"
+            }
+          ]
         },
         "body": null
       },
@@ -3928,7 +5895,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nWIkiの新しいページを追加します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/add-wiki-page/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/wikis",
           "protocol": null,
@@ -3950,7 +5924,35 @@
           ],
           "variable": null
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "projectId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "プロジェクトのID : projectId (必須)"
+            },
+            {
+              "key": "name",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "ページ名 : name (必須)"
+            },
+            {
+              "key": "content",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "ページの内容 : content (必須)"
+            },
+            {
+              "key": "mailNotify",
+              "value": "<真偽値>",
+              "type": "text",
+              "description": "ページの追加をメールで通知する場合はtrue : mailNotify"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -3981,7 +5983,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "wikiId",
+              "value": "",
+              "description": "WikiページのID"
+            }
+          ]
         },
         "body": null
       },
@@ -3993,7 +6001,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\nWikiページの情報を更新します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/update-wiki-page/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/wikis/:wikiId",
           "protocol": null,
@@ -4014,9 +6029,37 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "wikiId",
+              "value": "",
+              "description": "WikiページのID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "ページ名 : name"
+            },
+            {
+              "key": "content",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "ページの内容 : content"
+            },
+            {
+              "key": "mailNotify",
+              "value": "<真偽値>",
+              "type": "text",
+              "description": "ページの更新をメールで通知する場合はtrue : mailNotify"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -4026,7 +6069,14 @@
       "request": {
         "method": "DELETE",
         "description": "# Description\r\n\r\nWIkiページを削除します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/delete-wiki-page/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/wikis/:wikiId",
           "protocol": null,
@@ -4047,9 +6097,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "wikiId",
+              "value": "",
+              "description": "WikiページのID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "mailNotify",
+              "value": "<真偽値>",
+              "type": "text",
+              "description": "ページの削除をメールで通知する場合はtrue : mailNotify"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -4081,7 +6147,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "wikiId",
+              "value": "",
+              "description": "WikiページのID"
+            }
+          ]
         },
         "body": null
       },
@@ -4093,7 +6165,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nWikiに添付ファイルを追加します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/attach-file-to-wiki/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/wikis/:wikiId/attachments",
           "protocol": null,
@@ -4115,9 +6194,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "wikiId",
+              "value": "",
+              "description": "WikiページのID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "attachmentId[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "添付ファイルの送信APIが返すID : attachmentId[]"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -4150,7 +6245,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "wikiId",
+              "value": "",
+              "description": "WikiページのID"
+            },
+            {
+              "key": "attachmentId",
+              "value": "",
+              "description": "添付ファイルのID"
+            }
+          ]
         },
         "body": null
       },
@@ -4185,7 +6291,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "wikiId",
+              "value": "",
+              "description": "WikiページのID"
+            },
+            {
+              "key": "attachmentId",
+              "value": "",
+              "description": "添付ファイルのID"
+            }
+          ]
         },
         "body": null
       },
@@ -4219,7 +6336,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "wikiId",
+              "value": "",
+              "description": "WikiページのID"
+            }
+          ]
         },
         "body": null
       },
@@ -4231,7 +6354,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nWikiに共有ファイルをリンクします。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/link-shared-files-to-wiki/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/wikis/:wikiId/sharedFiles",
           "protocol": null,
@@ -4253,9 +6383,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "wikiId",
+              "value": "",
+              "description": "WikiページのID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "fileId[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "共有ファイルのID : fileId[] (必須)"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -4288,7 +6434,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "wikiId",
+              "value": "",
+              "description": "WikiページのID"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "対象のID"
+            }
+          ]
         },
         "body": null
       },
@@ -4346,7 +6503,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "wikiId",
+              "value": "",
+              "description": "WikiページのID"
+            }
+          ]
         },
         "body": null
       },
@@ -4380,7 +6543,533 @@
               "disabled": false
             }
           ],
+          "variable": [
+            {
+              "key": "wikiId",
+              "value": "",
+              "description": "WikiページのID"
+            }
+          ]
+        },
+        "body": null
+      },
+      "response": null
+    },
+    {
+      "name": "ドキュメント一覧の取得",
+      "description": null,
+      "request": {
+        "method": "GET",
+        "description": "# Description\r\n\r\nドキュメントの一覧を取得します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/get-document-list/",
+        "header": [],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/documents",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "documents"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            },
+            {
+              "key": "projectId[]",
+              "value": "<数値>",
+              "description": "プロジェクトのID(複数指定可) : projectId[]",
+              "disabled": false
+            },
+            {
+              "key": "keyword",
+              "value": "<文字列>",
+              "description": "検索キーワード : keyword",
+              "disabled": false
+            },
+            {
+              "key": "sort",
+              "value": "<文字列>",
+              "description": "“created”または“updated” : sort",
+              "disabled": false
+            },
+            {
+              "key": "order",
+              "value": "<文字列>",
+              "description": "“asc”または“desc” : order",
+              "disabled": false
+            },
+            {
+              "key": "offset",
+              "value": "<数値>",
+              "description": "オフセット : offset (必須)",
+              "disabled": false
+            },
+            {
+              "key": "count",
+              "value": "<数値>",
+              "description": "取得上限(1-100) : count",
+              "disabled": false
+            }
+          ],
           "variable": null
+        },
+        "body": null
+      },
+      "response": null
+    },
+    {
+      "name": "ドキュメントツリーの取得",
+      "description": null,
+      "request": {
+        "method": "GET",
+        "description": "# Description\r\n\r\nプロジェクトのドキュメントツリーを取得します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/get-document-tree/",
+        "header": [],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/documents/tree",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "documents",
+            "tree"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            },
+            {
+              "key": "projectIdOrKey",
+              "value": "<文字列>",
+              "description": "プロジェクトのID または プロジェクトキー : projectIdOrKey (必須)",
+              "disabled": false
+            }
+          ],
+          "variable": null
+        },
+        "body": null
+      },
+      "response": null
+    },
+    {
+      "name": "ドキュメント情報の取得",
+      "description": null,
+      "request": {
+        "method": "GET",
+        "description": "# Description\r\n\r\nドキュメントの情報を取得します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/get-document/",
+        "header": [],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/documents/:documentId",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "documents",
+            ":documentId"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": [
+            {
+              "key": "documentId",
+              "value": "",
+              "description": "ドキュメントのID"
+            }
+          ]
+        },
+        "body": null
+      },
+      "response": null
+    },
+    {
+      "name": "ドキュメントコメント一覧の取得",
+      "description": null,
+      "request": {
+        "method": "GET",
+        "description": "# Description\r\n\r\nドキュメントのコメント一覧を取得します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/get-document-comment/",
+        "header": [],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/documents/:documentId/comments",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "documents",
+            ":documentId",
+            "comments"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": [
+            {
+              "key": "documentId",
+              "value": "",
+              "description": "ドキュメントのID"
+            }
+          ]
+        },
+        "body": null
+      },
+      "response": null
+    },
+    {
+      "name": "ドキュメント添付ファイルのダウンロード",
+      "description": null,
+      "request": {
+        "method": "GET",
+        "description": "# Description\r\n\r\nドキュメントの添付ファイルをダウンロードします。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/get-document-attachments/",
+        "header": [],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/documents/:documentId/attachments/:attachmentId",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "documents",
+            ":documentId",
+            "attachments",
+            ":attachmentId"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": [
+            {
+              "key": "documentId",
+              "value": "",
+              "description": "ドキュメントのID"
+            },
+            {
+              "key": "attachmentId",
+              "value": "",
+              "description": "添付ファイルのID"
+            }
+          ]
+        },
+        "body": null
+      },
+      "response": null
+    },
+    {
+      "name": "ドキュメント添付ファイルの追加",
+      "description": null,
+      "request": {
+        "method": "POST",
+        "description": "# Description\r\n\r\nドキュメントにファイルを添付します。ファイルは `file` フィールドで直接送信します(事前の添付ファイル送信は不要です)。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/add-document-attachment/",
+        "header": [],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/documents/:documentId/attachments",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "documents",
+            ":documentId",
+            "attachments"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": [
+            {
+              "key": "documentId",
+              "value": "",
+              "description": "ドキュメントのID"
+            }
+          ]
+        },
+        "body": {
+          "formdata": [
+            {
+              "key": "file",
+              "contentType": "",
+              "description": "Attachment File",
+              "type": "file",
+              "src": ""
+            }
+          ],
+          "mode": "formdata"
+        }
+      },
+      "response": null
+    },
+    {
+      "name": "ドキュメントの追加",
+      "description": null,
+      "request": {
+        "method": "POST",
+        "description": "# Description\r\n\r\n新しいドキュメントを追加します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/add-document/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/documents",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "documents"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": null
+        },
+        "body": {
+          "urlencoded": [
+            {
+              "key": "projectId",
+              "value": "<数値>",
+              "description": "プロジェクトのID : projectId (必須)",
+              "type": "text"
+            },
+            {
+              "key": "title",
+              "value": "<文字列>",
+              "description": "タイトル : title",
+              "type": "text"
+            },
+            {
+              "key": "content",
+              "value": "<文字列>",
+              "description": "本文 : content",
+              "type": "text"
+            },
+            {
+              "key": "emoji",
+              "value": "<文字列>",
+              "description": "絵文字 : emoji",
+              "type": "text"
+            },
+            {
+              "key": "parentId",
+              "value": "<文字列>",
+              "description": "親ドキュメントのID : parentId",
+              "type": "text"
+            },
+            {
+              "key": "addLast",
+              "value": "<真偽値>",
+              "description": "trueの場合は兄弟ドキュメントの末尾に追加 : addLast",
+              "type": "text"
+            }
+          ],
+          "mode": "urlencoded"
+        }
+      },
+      "response": null
+    },
+    {
+      "name": "ドキュメント情報の更新",
+      "description": null,
+      "request": {
+        "method": "PATCH",
+        "description": "# Description\r\n\r\nドキュメントのタイトルまたは絵文字を更新します。title と emoji のいずれか1つ以上を指定してください。\n更新APIが有効なスペースでのみ利用できます。\r\n\r\n# Reference Url\r\n\r\n公式リファレンス未掲載 (Nulab 公式クライアント backlog-js の実装に準拠)",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/documents/:documentId",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "documents",
+            ":documentId"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": [
+            {
+              "key": "documentId",
+              "value": "",
+              "description": "ドキュメントのID"
+            }
+          ]
+        },
+        "body": {
+          "urlencoded": [
+            {
+              "key": "title",
+              "value": "<文字列>",
+              "description": "タイトル(空文字で削除) : title",
+              "type": "text"
+            },
+            {
+              "key": "emoji",
+              "value": "<文字列>",
+              "description": "絵文字1文字(空文字で削除) : emoji",
+              "type": "text"
+            }
+          ],
+          "mode": "urlencoded"
+        }
+      },
+      "response": null
+    },
+    {
+      "name": "ドキュメント本文の更新",
+      "description": null,
+      "request": {
+        "method": "PATCH",
+        "description": "# Description\r\n\r\nドキュメントの本文全体を Pandoc Markdown で置き換えます。\n更新APIが有効なスペースでのみ利用できます。\r\n\r\n# Reference Url\r\n\r\n公式リファレンス未掲載 (Nulab 公式クライアント backlog-js の実装に準拠)",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/documents/:documentId/content",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "documents",
+            ":documentId",
+            "content"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": [
+            {
+              "key": "documentId",
+              "value": "",
+              "description": "ドキュメントのID"
+            }
+          ]
+        },
+        "body": {
+          "urlencoded": [
+            {
+              "key": "content",
+              "value": "<文字列>",
+              "description": "本文(Pandoc Markdown) : content (必須)",
+              "type": "text"
+            }
+          ],
+          "mode": "urlencoded"
+        }
+      },
+      "response": null
+    },
+    {
+      "name": "ドキュメントの削除",
+      "description": null,
+      "request": {
+        "method": "DELETE",
+        "description": "# Description\r\n\r\nドキュメントを削除します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/delete-document/",
+        "header": [],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/documents/:documentId",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "documents",
+            ":documentId"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": [
+            {
+              "key": "documentId",
+              "value": "",
+              "description": "ドキュメントのID"
+            }
+          ]
         },
         "body": null
       },
@@ -4392,7 +7081,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\n課題、コメント、Wikiページにスターを一つ追加します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/add-star/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/stars",
           "protocol": null,
@@ -4413,6 +7109,79 @@
             }
           ],
           "variable": null
+        },
+        "body": {
+          "urlencoded": [
+            {
+              "key": "issueId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "課題のID : issueId"
+            },
+            {
+              "key": "commentId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "コメントのID : commentId"
+            },
+            {
+              "key": "wikiId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "WikiページのID : wikiId"
+            },
+            {
+              "key": "pullRequestId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "プルリクエストのID : pullRequestId"
+            },
+            {
+              "key": "pullRequestCommentId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "プルリクエストコメントのID : pullRequestCommentId"
+            }
+          ],
+          "mode": "urlencoded"
+        }
+      },
+      "response": null
+    },
+    {
+      "name": "スターの削除",
+      "description": null,
+      "request": {
+        "method": "DELETE",
+        "description": "# Description\r\n\r\nスターを削除します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/remove-star/",
+        "header": [],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/stars/:starId",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "stars",
+            ":starId"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": [
+            {
+              "key": "starId",
+              "value": "",
+              "description": "スターのID"
+            }
+          ]
         },
         "body": null
       },
@@ -4586,7 +7355,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "id",
+              "value": "",
+              "description": "対象のID"
+            }
+          ]
         },
         "body": null
       },
@@ -4621,7 +7396,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
         "body": null
       },
@@ -4657,7 +7438,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "repoIdOrName",
+              "value": "",
+              "description": "リポジトリのID または リポジトリ名"
+            }
+          ]
         },
         "body": null
       },
@@ -4694,27 +7486,27 @@
               "disabled": false
             },
             {
-              "key": "statusId[](複数指定可)",
+              "key": "statusId[]",
               "value": "<数値>",
-              "description": "状態のID : statusId[](複数指定可)",
+              "description": "状態のID : statusId[]",
               "disabled": false
             },
             {
-              "key": "assigneeId[](複数指定可)",
+              "key": "assigneeId[]",
               "value": "<数値>",
-              "description": "担当者のID : assigneeId[](複数指定可)",
+              "description": "担当者のID : assigneeId[]",
               "disabled": false
             },
             {
-              "key": "issueId[](複数指定可)",
+              "key": "issueId[]",
               "value": "<数値>",
-              "description": "関連課題のID : issueId[](複数指定可)",
+              "description": "関連課題のID : issueId[]",
               "disabled": false
             },
             {
-              "key": "createdUserId[](複数指定可)",
+              "key": "createdUserId[]",
               "value": "<数値>",
-              "description": "登録者のID : createdUserId[](複数指定可)",
+              "description": "登録者のID : createdUserId[]",
               "disabled": false
             },
             {
@@ -4730,7 +7522,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "repoIdOrName",
+              "value": "",
+              "description": "リポジトリのID または リポジトリ名"
+            }
+          ]
         },
         "body": null
       },
@@ -4768,27 +7571,27 @@
               "disabled": false
             },
             {
-              "key": "statusId[](複数指定可)",
+              "key": "statusId[]",
               "value": "<数値>",
-              "description": "状態のID : statusId[](複数指定可)",
+              "description": "状態のID : statusId[]",
               "disabled": false
             },
             {
-              "key": "assigneeId[](複数指定可)",
+              "key": "assigneeId[]",
               "value": "<数値>",
-              "description": "担当者のID : assigneeId[](複数指定可)",
+              "description": "担当者のID : assigneeId[]",
               "disabled": false
             },
             {
-              "key": "issueId[](複数指定可)",
+              "key": "issueId[]",
               "value": "<数値>",
-              "description": "関連課題のID : issueId[](複数指定可)",
+              "description": "関連課題のID : issueId[]",
               "disabled": false
             },
             {
-              "key": "createdUserId[](複数指定可)",
+              "key": "createdUserId[]",
               "value": "<数値>",
-              "description": "登録者のID : createdUserId[](複数指定可)",
+              "description": "登録者のID : createdUserId[]",
               "disabled": false
             },
             {
@@ -4804,7 +7607,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "repoIdOrName",
+              "value": "",
+              "description": "リポジトリのID または リポジトリ名"
+            }
+          ]
         },
         "body": null
       },
@@ -4816,7 +7630,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nプルリクエストを追加します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/add-pull-request/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests",
           "protocol": null,
@@ -4841,9 +7662,72 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "repoIdOrName",
+              "value": "",
+              "description": "リポジトリのID または リポジトリ名"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "summary",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "プルリクエストの件名 : summary (必須)"
+            },
+            {
+              "key": "description",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "プルリクエストの詳細 : description (必須)"
+            },
+            {
+              "key": "base",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "マージ先のブランチ名 : base (必須)"
+            },
+            {
+              "key": "branch",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "マージされるブランチ名 : branch (必須)"
+            },
+            {
+              "key": "issueId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "関連課題のID : issueId"
+            },
+            {
+              "key": "assigneeId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "プルリクエストの担当者のID : assigneeId"
+            },
+            {
+              "key": "notifiedUserId[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "プルリクエストの登録の通知を受け取るユーザーのID : notifiedUserId[]"
+            },
+            {
+              "key": "attachmentId[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "添付ファイルの送信APIが返すID : attachmentId[]"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -4879,7 +7763,23 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "repoIdOrName",
+              "value": "",
+              "description": "リポジトリのID または リポジトリ名"
+            },
+            {
+              "key": "number",
+              "value": "",
+              "description": "プルリクエストの番号"
+            }
+          ]
         },
         "body": null
       },
@@ -4891,7 +7791,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\nプルリクエストを更新します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/update-pull-request/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests/:number",
           "protocol": null,
@@ -4917,9 +7824,65 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "repoIdOrName",
+              "value": "",
+              "description": "リポジトリのID または リポジトリ名"
+            },
+            {
+              "key": "number",
+              "value": "",
+              "description": "プルリクエストの番号"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "summary",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "プルリクエストの件名 : summary"
+            },
+            {
+              "key": "description",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "プルリクエストの詳細 : description"
+            },
+            {
+              "key": "issueId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "関連課題のID : issueId"
+            },
+            {
+              "key": "assigneeId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "プルリクエストの担当者のID : assigneeId"
+            },
+            {
+              "key": "notifiedUserId[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "プルリクエストの登録の通知を受け取るユーザーのID : notifiedUserId[]"
+            },
+            {
+              "key": "comment",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "コメント : comment"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -4980,7 +7943,23 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "repoIdOrName",
+              "value": "",
+              "description": "リポジトリのID または リポジトリ名"
+            },
+            {
+              "key": "number",
+              "value": "",
+              "description": "プルリクエストの番号"
+            }
+          ]
         },
         "body": null
       },
@@ -4992,7 +7971,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nプルリクエストにコメントを追加します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/add-pull-request-comment/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests/:number/comments",
           "protocol": null,
@@ -5019,9 +8005,41 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "repoIdOrName",
+              "value": "",
+              "description": "リポジトリのID または リポジトリ名"
+            },
+            {
+              "key": "number",
+              "value": "",
+              "description": "プルリクエストの番号"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "content",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "コメントの本文 : content (必須)"
+            },
+            {
+              "key": "notifiedUserId[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "コメント登録の通知を受け取るユーザーID : notifiedUserId[]"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -5059,7 +8077,23 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "repoIdOrName",
+              "value": "",
+              "description": "リポジトリのID または リポジトリ名"
+            },
+            {
+              "key": "number",
+              "value": "",
+              "description": "プルリクエストの番号"
+            }
+          ]
         },
         "body": null
       },
@@ -5071,7 +8105,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\nプルリクエストコメントの情報を更新します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/update-pull-request-comment-information/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests/:number/comments/:commentId",
           "protocol": null,
@@ -5099,9 +8140,40 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "repoIdOrName",
+              "value": "",
+              "description": "リポジトリのID または リポジトリ名"
+            },
+            {
+              "key": "number",
+              "value": "",
+              "description": "プルリクエストの番号"
+            },
+            {
+              "key": "commentId",
+              "value": "",
+              "description": "コメントのID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "content",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "コメントの本文 : content"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -5138,7 +8210,23 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "repoIdOrName",
+              "value": "",
+              "description": "リポジトリのID または リポジトリ名"
+            },
+            {
+              "key": "number",
+              "value": "",
+              "description": "プルリクエストの番号"
+            }
+          ]
         },
         "body": null
       },
@@ -5178,7 +8266,28 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "repoIdOrName",
+              "value": "",
+              "description": "リポジトリのID または リポジトリ名"
+            },
+            {
+              "key": "number",
+              "value": "",
+              "description": "プルリクエストの番号"
+            },
+            {
+              "key": "attachmentId",
+              "value": "",
+              "description": "添付ファイルのID"
+            }
+          ]
         },
         "body": null
       },
@@ -5218,7 +8327,28 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            },
+            {
+              "key": "repoIdOrName",
+              "value": "",
+              "description": "リポジトリのID または リポジトリ名"
+            },
+            {
+              "key": "number",
+              "value": "",
+              "description": "プルリクエストの番号"
+            },
+            {
+              "key": "attachmentId",
+              "value": "",
+              "description": "添付ファイルのID"
+            }
+          ]
         },
         "body": null
       },
@@ -5282,13 +8412,19 @@
               "disabled": false
             },
             {
-              "key": "issueId[](複数指定可)",
+              "key": "issueId[]",
               "value": "<数値>",
-              "description": "課題のID : issueId[](複数指定可)",
+              "description": "課題のID : issueId[]",
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "userId",
+              "value": "",
+              "description": "ユーザーのID"
+            }
+          ]
         },
         "body": null
       },
@@ -5335,7 +8471,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "userId",
+              "value": "",
+              "description": "ユーザーのID"
+            }
+          ]
         },
         "body": null
       },
@@ -5368,7 +8510,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "watchingId",
+              "value": "",
+              "description": "ウォッチのID"
+            }
+          ]
         },
         "body": null
       },
@@ -5380,7 +8528,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nウォッチを追加します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/add-watching/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/watchings",
           "protocol": null,
@@ -5402,7 +8557,23 @@
           ],
           "variable": null
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "issueIdOrKey",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "課題のID または 課題キー : issueIdOrKey (必須)"
+            },
+            {
+              "key": "note",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "メモ : note"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -5412,7 +8583,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\nウォッチを更新します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/update-watching/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/watchings/:watchingId",
           "protocol": null,
@@ -5433,9 +8611,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "watchingId",
+              "value": "",
+              "description": "ウォッチのID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "note",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "メモ : note"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -5466,7 +8660,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "watchingId",
+              "value": "",
+              "description": "ウォッチのID"
+            }
+          ]
         },
         "body": null
       },
@@ -5500,7 +8700,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "watchingId",
+              "value": "",
+              "description": "ウォッチのID"
+            }
+          ]
         },
         "body": null
       },
@@ -5534,7 +8740,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
         "body": null
       },
@@ -5546,7 +8758,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\n\n       warning\n           このAPIは非推奨です\n          プロジェクトチームの追加 をご利用ください。\n\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/add-project-group/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/groups",
           "protocol": null,
@@ -5568,9 +8787,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "groupId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "追加するグループのID : groupId"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -5580,9 +8815,16 @@
       "request": {
         "method": "DELETE",
         "description": "# Description\r\n\r\n\n       warning\n           このAPIは非推奨です\n          プロジェクトチームの削除 をご利用ください。\n\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/delete-project-group/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
-          "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/groups\n",
+          "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/groups",
           "protocol": null,
           "host": [
             "{{BackLogUrl}}"
@@ -5592,7 +8834,7 @@
             "v2",
             "projects",
             ":projectIdOrKey",
-            "groups\n"
+            "groups"
           ],
           "query": [
             {
@@ -5602,9 +8844,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "groupId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "削除するグループのID : groupId"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -5636,7 +8894,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "groupId",
+              "value": "",
+              "description": "グループのID"
+            }
+          ]
         },
         "body": null
       },
@@ -5650,7 +8914,7 @@
         "description": "# Description\r\n\r\nライセンスの情報を取得します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/get-licence/",
         "header": [],
         "url": {
-          "raw": "{{BackLogUrl}}/api/v2/space/licence\n",
+          "raw": "{{BackLogUrl}}/api/v2/space/licence",
           "protocol": null,
           "host": [
             "{{BackLogUrl}}"
@@ -5659,7 +8923,7 @@
             "api",
             "v2",
             "space",
-            "licence\n"
+            "licence"
           ],
           "query": [
             {
@@ -5731,7 +8995,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nチームを追加します。\n新プランのスペースではこのAPIを利用できません。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/add-team/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/teams",
           "protocol": null,
@@ -5753,7 +9024,23 @@
           ],
           "variable": null
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "グループ名 : name (必須)"
+            },
+            {
+              "key": "members[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "グループに含めるユーザーID : members[]"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -5784,7 +9071,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "teamId",
+              "value": "",
+              "description": "チームのID"
+            }
+          ]
         },
         "body": null
       },
@@ -5796,9 +9089,16 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\nチームの情報を更新します。\n新プランのスペースではこのAPIを利用できません。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/update-team/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
-          "raw": "{{BackLogUrl}}/api/v2/teams/:teamId ",
+          "raw": "{{BackLogUrl}}/api/v2/teams/:teamId",
           "protocol": null,
           "host": [
             "{{BackLogUrl}}"
@@ -5807,7 +9107,7 @@
             "api",
             "v2",
             "teams",
-            ":teamId "
+            ":teamId"
           ],
           "query": [
             {
@@ -5817,9 +9117,31 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "teamId",
+              "value": "",
+              "description": "チームのID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<文字列>",
+              "type": "text",
+              "description": "チーム名 : name"
+            },
+            {
+              "key": "members[]",
+              "value": "<数値>",
+              "type": "text",
+              "description": "チームに含めるユーザーID : members[]"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -5850,7 +9172,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "teamId",
+              "value": "",
+              "description": "チームのID"
+            }
+          ]
         },
         "body": null
       },
@@ -5884,7 +9212,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "teamId",
+              "value": "",
+              "description": "チームのID"
+            }
+          ]
         },
         "body": null
       },
@@ -5918,7 +9252,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
         "body": null
       },
@@ -5930,7 +9270,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nプロジェクトにチームを追加します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/add-project-team/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/teams",
           "protocol": null,
@@ -5952,9 +9299,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "teamId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "追加するチームのID : teamId"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -5964,9 +9327,16 @@
       "request": {
         "method": "DELETE",
         "description": "# Description\r\n\r\nプロジェクトからチームを削除します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/delete-project-team/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
-          "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/teams\n",
+          "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/teams",
           "protocol": null,
           "host": [
             "{{BackLogUrl}}"
@@ -5976,7 +9346,55 @@
             "v2",
             "projects",
             ":projectIdOrKey",
-            "teams\n"
+            "teams"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "プロジェクトのID または プロジェクトキー"
+            }
+          ]
+        },
+        "body": {
+          "urlencoded": [
+            {
+              "key": "teamId",
+              "value": "<数値>",
+              "type": "text",
+              "description": "削除するチームのID : teamId"
+            }
+          ],
+          "mode": "urlencoded"
+        }
+      },
+      "response": null
+    },
+    {
+      "name": "レート制限情報の取得",
+      "description": null,
+      "request": {
+        "method": "GET",
+        "description": "# Description\r\n\r\nAPIのレート制限の情報を取得します。\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/ja/docs/backlog/api/2/get-rate-limit/",
+        "header": [],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/rateLimit",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "rateLimit"
           ],
           "query": [
             {
@@ -6021,7 +9439,7 @@
     {
       "id": "00000000-0000-0000-0000-000000000000",
       "key": "BackLogUrl",
-      "value": "https://cdataa.backlog.com",
+      "value": "https://YOUR_SPACE.backlog.com",
       "type": "string"
     }
   ],

@@ -56,6 +56,40 @@ Bodyタブに予め登録できるパラメータの一覧が表示されてい�
 
 ![code](https://cdatajbuilds.s3-ap-northeast-1.amazonaws.com/CDataBlog/backlog/code.gif)
 
+# 更新履歴
+
+## 2026-12 最新 API 対応
+
+[Backlog API](https://developer.nulab.com/ja/docs/backlog/) の最新仕様（Nulab 公式クライアント [backlog-js](https://github.com/nulab/backlog-js) の実装と照合）に合わせて更新しました。エンドポイント数は 150 → 165 です。
+
+### 追加したエンドポイント
+
+| カテゴリ | エンドポイント |
+| --- | --- |
+| ドキュメント | 一覧 / ツリー / 情報 / コメント一覧 / 添付ファイルのダウンロード・追加 / 追加 / 情報の更新 / 本文の更新 / 削除 |
+| 関連課題 | 一覧の取得 / 追加 / 削除 |
+| スター | スターの削除 |
+| その他 | レート制限情報の取得 |
+
+※ ドキュメントの更新系 API は、更新 API が有効なスペースでのみ利用できます。関連課題 API は公式リファレンス未掲載のため、backlog-js の実装に準拠しています。
+
+### 追加したパラメータ
+
+- プロジェクトの追加・更新：`grandchildIssueEnabled`（孫課題）
+- 課題一覧・課題数の取得：`hasDueDate`、`parentChild` の新しい値（5〜10）
+- 課題一覧・課題情報の取得：`expand[]`
+- スペースのお知らせの更新：`content`
+- カスタム属性の追加・更新：数値・日付・リスト属性用のパラメータ（初期状態は無効）
+
+### 不具合修正
+
+- 2022年の更新で失われていた POST / PATCH の Body と `Content-Type` ヘッダーを復元
+- 日本語版・英語版のクエリパラメータ名に `(複数指定可)` / `(Multiple)` が混入し、API に正しく渡らなかった問題を修正（例：`projectId[]`）
+- 英語版で必須パラメータが欠けていた・キー名に ` (required)` が混入していたリクエストを修正
+- URL やメソッドに混入していた空白・改行を除去
+- パス変数（`:issueIdOrKey` など）に説明を追加
+- 接続先 URL の初期値を `https://YOUR_SPACE.backlog.com` に変更
+
 # その他
 
 ## 未対応トピック

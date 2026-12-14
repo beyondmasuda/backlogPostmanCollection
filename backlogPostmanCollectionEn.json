@@ -65,9 +65,9 @@
               "disabled": false
             },
             {
-              "key": "activityTypeId[](複数指定可)",
+              "key": "activityTypeId[]",
               "value": "<Number>",
-              "description": "type(1-26) : activityTypeId[](複数指定可)",
+              "description": "type(1-26) : activityTypeId[]",
               "disabled": false
             },
             {
@@ -173,7 +173,14 @@
       "request": {
         "method": "PUT",
         "description": "# Description\r\n\r\nUpdates space notification.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/update-space-notification/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/space/notification",
           "protocol": null,
@@ -196,7 +203,17 @@
           ],
           "variable": null
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "content",
+              "value": "<String>",
+              "description": "Content : content (Required)",
+              "type": "text"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -336,7 +353,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "userId",
+              "value": "",
+              "description": "User ID"
+            }
+          ]
         },
         "body": null
       },
@@ -348,7 +371,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nAdds new user to the space.\n&ldquo;Project Administrator&rdquo; cannot add &ldquo;Admin&rdquo; user.\nYou can&rsquo;t use this API at new plan space.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/add-user/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/users",
           "protocol": null,
@@ -370,7 +400,41 @@
           ],
           "variable": null
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "userId",
+              "value": "<String>",
+              "type": "text",
+              "description": "user ID : userId (Required)"
+            },
+            {
+              "key": "password",
+              "value": "<String>",
+              "type": "text",
+              "description": "password : password (Required)"
+            },
+            {
+              "key": "name",
+              "value": "<String>",
+              "type": "text",
+              "description": "nickname : name (Required)"
+            },
+            {
+              "key": "mailAddress",
+              "value": "<String>",
+              "type": "text",
+              "description": "Email address : mailAddress (Required)"
+            },
+            {
+              "key": "roleType",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Administrator(1) Normal User(2) Reporter(3) Viewer(4) Guest Reporter(5) Guest Viewer(6) : roleType (Required)"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -380,7 +444,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\nUpdates information about user.\nYou can&rsquo;t use this API at new plan space.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/update-user/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/users/:userId",
           "protocol": null,
@@ -401,9 +472,43 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "userId",
+              "value": "",
+              "description": "User ID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "password",
+              "value": "<String>",
+              "type": "text",
+              "description": "password : password"
+            },
+            {
+              "key": "name",
+              "value": "<String>",
+              "type": "text",
+              "description": "nickname : name"
+            },
+            {
+              "key": "mailAddress",
+              "value": "<String>",
+              "type": "text",
+              "description": "Email address : mailAddress"
+            },
+            {
+              "key": "roleType",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Administrator(1) Normal User(2) Reporter(3) Viewer(4) Guest Reporter(5) Guest Viewer(6) : roleType"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -434,7 +539,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "userId",
+              "value": "",
+              "description": "User ID"
+            }
+          ]
         },
         "body": null
       },
@@ -501,7 +612,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "userId",
+              "value": "",
+              "description": "User ID"
+            }
+          ]
         },
         "body": null
       },
@@ -535,9 +652,9 @@
               "disabled": false
             },
             {
-              "key": "activityTypeId[](Multiple)",
+              "key": "activityTypeId[]",
               "value": "<Number>",
-              "description": "type(1-17) : activityTypeId[](Multiple)",
+              "description": "type(1-17) : activityTypeId[]",
               "disabled": false
             },
             {
@@ -565,7 +682,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "userId",
+              "value": "",
+              "description": "User ID"
+            }
+          ]
         },
         "body": null
       },
@@ -623,7 +746,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "userId",
+              "value": "",
+              "description": "User ID"
+            }
+          ]
         },
         "body": null
       },
@@ -670,7 +799,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "userId",
+              "value": "",
+              "description": "User ID"
+            }
+          ]
         },
         "body": null
       },
@@ -888,7 +1023,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\n\n       warning\n           Deprecated API\n          This API has been deprecated and is no longer recommended for use. Please replace it with Add Team.\n\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/add-group/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/groups",
           "protocol": null,
@@ -910,7 +1052,23 @@
           ],
           "variable": null
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<String>",
+              "description": "Group name : name (Required)",
+              "type": "text"
+            },
+            {
+              "key": "members[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "User ID added to the group : members[]"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -941,7 +1099,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "groupId",
+              "value": "",
+              "description": "Group ID"
+            }
+          ]
         },
         "body": null
       },
@@ -953,7 +1117,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\n\n       warning\n           Deprecated API\n          This API has been deprecated and is no longer recommended for use. Please replace it with Update Team.\n\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/update-group/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/groups/:groupId",
           "protocol": null,
@@ -974,9 +1145,31 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "groupId",
+              "value": "",
+              "description": "Group ID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<String>",
+              "type": "text",
+              "description": "Group Name : name"
+            },
+            {
+              "key": "members[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "User ID added to the group : members[]"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1007,7 +1200,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "groupId",
+              "value": "",
+              "description": "Group ID"
+            }
+          ]
         },
         "body": null
       },
@@ -1053,7 +1252,7 @@
         "description": "# Description\r\n\r\nReturns list of status in the project.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/get-status-list-of-project/",
         "header": [],
         "url": {
-          "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/statuses\n",
+          "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/statuses",
           "protocol": null,
           "host": [
             "{{BackLogUrl}}"
@@ -1063,7 +1262,7 @@
             "v2",
             "projects",
             ":projectIdOrKey",
-            "statuses\n"
+            "statuses"
           ],
           "query": [
             {
@@ -1073,7 +1272,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
         "body": null
       },
@@ -1193,7 +1398,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nAdds new project.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/add-project/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects",
           "protocol": null,
@@ -1215,7 +1427,53 @@
           ],
           "variable": null
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<String>",
+              "description": "Project name : name (Required)",
+              "type": "text"
+            },
+            {
+              "key": "key",
+              "value": "<String>",
+              "type": "text",
+              "description": "Project Key (Uppercase letters (A-Z), numbers (0-9) and underscore (_) can be used.) : key (Required)"
+            },
+            {
+              "key": "chartEnabled",
+              "value": "<Boolean>",
+              "type": "text",
+              "description": "Enable chart : chartEnabled (Required)"
+            },
+            {
+              "key": "projectLeaderCanEditProjectLeader",
+              "value": "<Boolean>",
+              "type": "text",
+              "description": "Allow project administrators to manage each other : projectLeaderCanEditProjectLeader"
+            },
+            {
+              "key": "subtaskingEnabled",
+              "value": "<Boolean>",
+              "type": "text",
+              "description": "Enable subtasking : subtaskingEnabled (Required)"
+            },
+            {
+              "key": "grandchildIssueEnabled",
+              "value": "<Boolean>",
+              "description": "Enable grandchild issues (requires subtasking) : grandchildIssueEnabled",
+              "type": "text"
+            },
+            {
+              "key": "textFormattingRule",
+              "value": "<String>",
+              "type": "text",
+              "description": "Formatting rules “backlog” or “markdown” : textFormattingRule (Required)"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1246,7 +1504,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
         "body": null
       },
@@ -1258,7 +1522,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\nUpdates information about project.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/update-project/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey",
           "protocol": null,
@@ -1279,9 +1550,67 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<String>",
+              "type": "text",
+              "description": "Project Name : name"
+            },
+            {
+              "key": "key",
+              "value": "<String>",
+              "type": "text",
+              "description": "Project Key : key"
+            },
+            {
+              "key": "chartEnabled",
+              "value": "<Boolean>",
+              "type": "text",
+              "description": "Enable chart : chartEnabled"
+            },
+            {
+              "key": "subtaskingEnabled",
+              "value": "<Boolean>",
+              "type": "text",
+              "description": "Enable subtasking : subtaskingEnabled"
+            },
+            {
+              "key": "grandchildIssueEnabled",
+              "value": "<Boolean>",
+              "description": "Enable grandchild issues (requires subtasking) : grandchildIssueEnabled",
+              "type": "text"
+            },
+            {
+              "key": "projectLeaderCanEditProjectLeader",
+              "value": "<Boolean>",
+              "type": "text",
+              "description": "Allow project administrators to manage each other : projectLeaderCanEditProjectLeader"
+            },
+            {
+              "key": "textFormattingRule",
+              "value": "<String>",
+              "type": "text",
+              "description": "Formatting rules “backlog” or “markdown” : textFormattingRule"
+            },
+            {
+              "key": "archived",
+              "value": "<Boolean>",
+              "type": "text",
+              "description": "archive : archived"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1312,7 +1641,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
         "body": null
       },
@@ -1346,7 +1681,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
         "body": null
       },
@@ -1380,9 +1721,9 @@
               "disabled": false
             },
             {
-              "key": "activityTypeId[](複数指定可)",
+              "key": "activityTypeId[]",
               "value": "<Number>",
-              "description": "type(1-26) : activityTypeId[](複数指定可)",
+              "description": "type(1-26) : activityTypeId[]",
               "disabled": false
             },
             {
@@ -1410,7 +1751,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
         "body": null
       },
@@ -1422,7 +1769,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nAdds user to list of project members.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/add-project-user/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/users",
           "protocol": null,
@@ -1444,9 +1798,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "userId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "User ID : userId"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1484,7 +1854,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
         "body": null
       },
@@ -1496,7 +1872,14 @@
       "request": {
         "method": "DELETE",
         "description": "# Description\r\n\r\nRemoves user from list project members.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/delete-project-user/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/users",
           "protocol": null,
@@ -1518,9 +1901,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "userId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "User ID : userId"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1530,7 +1929,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nAdds &ldquo;Project Administrator&rdquo; role to user\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/add-project-administrator/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/administrators",
           "protocol": null,
@@ -1552,9 +1958,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "userId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "User ID : userId"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1586,7 +2008,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
         "body": null
       },
@@ -1598,7 +2026,14 @@
       "request": {
         "method": "DELETE",
         "description": "# Description\r\n\r\nRemoves Project Administrator role from user\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/delete-project-administrator/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/administrators",
           "protocol": null,
@@ -1620,9 +2055,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "userId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "User ID : userId"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1632,9 +2083,16 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nAdds new Status to the project.\nYou can create up to 8 custom statuses within a Project aside from the 4 default.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/add-status/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
-          "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/statuses\n",
+          "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/statuses",
           "protocol": null,
           "host": [
             "{{BackLogUrl}}"
@@ -1644,7 +2102,7 @@
             "v2",
             "projects",
             ":projectIdOrKey",
-            "statuses\n"
+            "statuses"
           ],
           "query": [
             {
@@ -1654,9 +2112,31 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<String>",
+              "type": "text",
+              "description": "Status name : name (Required)"
+            },
+            {
+              "key": "color",
+              "value": "<String>",
+              "type": "text",
+              "description": "Background color: You can use the below colors”#ea2c00””#e87758””#e07b9a””#868cb7””#3b9dbd””#4caf93””#b0be3c””#eda62a””#f42858””#393939” : color (Required)"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1666,7 +2146,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\nUpdates information about Status.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/update-status/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/statuses/:id",
           "protocol": null,
@@ -1689,9 +2176,36 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "Target ID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<String>",
+              "type": "text",
+              "description": "Status Name : name"
+            },
+            {
+              "key": "color",
+              "value": "<String>",
+              "type": "text",
+              "description": "Background color : available”#ea2c00””#e87758””#e07b9a””#868cb7””#3b9dbd””#4caf93””#b0be3c””#eda62a””#f42858””#393939” : color"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1701,7 +2215,14 @@
       "request": {
         "method": "DELETE",
         "description": "# Description\r\n\r\nDeletes Status.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/delete-status/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/statuses/:id",
           "protocol": null,
@@ -1724,9 +2245,30 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "Target ID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "substituteStatusId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Status ID to replace linked issues statuses.Issues which status are set to the deleted status will be set to the specied substitute status. : substituteStatusId (Required)"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1736,9 +2278,16 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\nUpdates order about Status.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/update-order-of-status/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
-          "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/statuses/updateDisplayOrder\n",
+          "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/statuses/updateDisplayOrder",
           "protocol": null,
           "host": [
             "{{BackLogUrl}}"
@@ -1749,7 +2298,7 @@
             "projects",
             ":projectIdOrKey",
             "statuses",
-            "updateDisplayOrder\n"
+            "updateDisplayOrder"
           ],
           "query": [
             {
@@ -1759,9 +2308,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "statusId[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Status ID List to order them. You have to send all status of project. It has following restrictions as below.“Open” has to be first“Close” has to be last“In Progress” has to be before “Resolved” : statusId[]"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1793,7 +2358,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
         "body": null
       },
@@ -1805,7 +2376,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nAdds new Issue Type to the project.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/add-issue-type/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/issueTypes",
           "protocol": null,
@@ -1827,9 +2405,43 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<String>",
+              "type": "text",
+              "description": "Issue Type name : name (Required)"
+            },
+            {
+              "key": "color",
+              "value": "<String>",
+              "type": "text",
+              "description": "Background color : color (Required)"
+            },
+            {
+              "key": "templateSummary",
+              "value": "<String>",
+              "type": "text",
+              "description": "Subject : templateSummary"
+            },
+            {
+              "key": "templateDescription",
+              "value": "<String>",
+              "type": "text",
+              "description": "Description : templateDescription"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1839,7 +2451,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\nUpdates information about Issue Type.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/update-issue-type/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/issueTypes/:id",
           "protocol": null,
@@ -1862,9 +2481,48 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "Target ID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<String>",
+              "type": "text",
+              "description": "Issue Type Name : name"
+            },
+            {
+              "key": "color",
+              "value": "<String>",
+              "type": "text",
+              "description": "Background color : available”#e30000””#990000””#934981””#814fbc””#2779ca””#007e9a””#7ea800””#ff9200””#ff3265””#666665” : color"
+            },
+            {
+              "key": "templateSummary",
+              "value": "<String>",
+              "type": "text",
+              "description": "Subject : templateSummary"
+            },
+            {
+              "key": "templateDescription",
+              "value": "<String>",
+              "type": "text",
+              "description": "Description : templateDescription"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1874,7 +2532,14 @@
       "request": {
         "method": "DELETE",
         "description": "# Description\r\n\r\nDeletes Issue Type.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/delete-issue-type/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/issueTypes/:id",
           "protocol": null,
@@ -1897,9 +2562,30 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "Target ID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "substituteIssueTypeId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "type ID to change linked issue : substituteIssueTypeId (Required)"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1931,7 +2617,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
         "body": null
       },
@@ -1943,7 +2635,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nAdds new Category to the project.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/add-category/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/categories",
           "protocol": null,
@@ -1965,9 +2664,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<String>",
+              "type": "text",
+              "description": "Category name : name (Required)"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -1977,7 +2692,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\nUpdates information about Category.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/update-category/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/categories/:id",
           "protocol": null,
@@ -2000,9 +2722,30 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "Target ID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<String>",
+              "type": "text",
+              "description": "Category name : name"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -2035,7 +2778,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "Target ID"
+            }
+          ]
         },
         "body": null
       },
@@ -2069,7 +2823,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
         "body": null
       },
@@ -2081,7 +2841,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nAdds new Version/Milestone to the project.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/add-version-milestone/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/versions",
           "protocol": null,
@@ -2103,9 +2870,43 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<String>",
+              "type": "text",
+              "description": "Version name : name (Required)"
+            },
+            {
+              "key": "description",
+              "value": "<String>",
+              "type": "text",
+              "description": "Version description : description"
+            },
+            {
+              "key": "startDate",
+              "value": "<String>",
+              "type": "text",
+              "description": "Start Date (yyyy-MM-dd) : startDate"
+            },
+            {
+              "key": "releaseDueDate",
+              "value": "<String>",
+              "type": "text",
+              "description": "End Date (yyyy-MM-dd) : releaseDueDate"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -2115,7 +2916,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\nUpdates information about Version/Milestone.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/update-version-milestone/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/versions/:id",
           "protocol": null,
@@ -2138,9 +2946,54 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "Target ID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<String>",
+              "type": "text",
+              "description": "Version Name : name (Required)"
+            },
+            {
+              "key": "description",
+              "value": "<String>",
+              "type": "text",
+              "description": "Version Description : description"
+            },
+            {
+              "key": "startDate",
+              "value": "<String>",
+              "type": "text",
+              "description": "Start Date (yyyy-MM-dd) : startDate"
+            },
+            {
+              "key": "releaseDueDate",
+              "value": "<String>",
+              "type": "text",
+              "description": "End Date (yyyy-MM-dd) : releaseDueDate"
+            },
+            {
+              "key": "archived",
+              "value": "<Boolean>",
+              "type": "text",
+              "description": "archived : archived"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -2173,7 +3026,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "Target ID"
+            }
+          ]
         },
         "body": null
       },
@@ -2207,7 +3071,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
         "body": null
       },
@@ -2219,7 +3089,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nAdds new Custom Field to the project.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/add-custom-field/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/customFields",
           "protocol": null,
@@ -2241,9 +3118,119 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "typeId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Type ID of Custom field1: Text2: Sentence3: Number4: Date5: Single list6: Multiple list7: Checkbox8: Radio : typeId (Required)"
+            },
+            {
+              "key": "name",
+              "value": "<String>",
+              "type": "text",
+              "description": "Name : name (Required)"
+            },
+            {
+              "key": "applicableIssueTypes[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Type ID to enable Custom fieldsempty=enable for all issue types : applicableIssueTypes[]"
+            },
+            {
+              "key": "description",
+              "value": "<String>",
+              "type": "text",
+              "description": "Description : description"
+            },
+            {
+              "key": "required",
+              "value": "<Boolean>",
+              "type": "text",
+              "description": "True to make the Custom field required : required"
+            },
+            {
+              "key": "min",
+              "value": "<String>",
+              "description": "Minimum (numeric: number / date: yyyy-MM-dd) *numeric/date only : min",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "max",
+              "value": "<String>",
+              "description": "Maximum (numeric: number / date: yyyy-MM-dd) *numeric/date only : max",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "initialValue",
+              "value": "<Number>",
+              "description": "Initial value *numeric only : initialValue",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "unit",
+              "value": "<String>",
+              "description": "Unit *numeric only : unit",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "initialValueType",
+              "value": "<Number>",
+              "description": "Initial value type 1: today 2: today + initialShift 3: initialDate *date only : initialValueType",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "initialDate",
+              "value": "<String>",
+              "description": "Initial date (yyyy-MM-dd) *date only : initialDate",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "initialShift",
+              "value": "<Number>",
+              "description": "Initial date shift (days) *date only : initialShift",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "items[]",
+              "value": "<String>",
+              "description": "List items (multiple) *list only : items[]",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "allowInput",
+              "value": "<Boolean>",
+              "description": "Allow free text input *list only : allowInput",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "allowAddItem",
+              "value": "<Boolean>",
+              "description": "Allow adding items *list only : allowAddItem",
+              "disabled": true,
+              "type": "text"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -2253,7 +3240,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\nUpdates Custom Field.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/update-custom-field/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/customFields/:id",
           "protocol": null,
@@ -2276,9 +3270,118 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "Target ID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<String>",
+              "type": "text",
+              "description": "Name : name"
+            },
+            {
+              "key": "applicableIssueTypes[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Type ID to enable Custom fieldsempty=enable for all issue types : applicableIssueTypes[]"
+            },
+            {
+              "key": "description",
+              "value": "<String>",
+              "type": "text",
+              "description": "Description : description"
+            },
+            {
+              "key": "required",
+              "value": "<Boolean>",
+              "type": "text",
+              "description": "True to make the Custom field required : required"
+            },
+            {
+              "key": "min",
+              "value": "<String>",
+              "description": "Minimum (numeric: number / date: yyyy-MM-dd) *numeric/date only : min",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "max",
+              "value": "<String>",
+              "description": "Maximum (numeric: number / date: yyyy-MM-dd) *numeric/date only : max",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "initialValue",
+              "value": "<Number>",
+              "description": "Initial value *numeric only : initialValue",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "unit",
+              "value": "<String>",
+              "description": "Unit *numeric only : unit",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "initialValueType",
+              "value": "<Number>",
+              "description": "Initial value type 1: today 2: today + initialShift 3: initialDate *date only : initialValueType",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "initialDate",
+              "value": "<String>",
+              "description": "Initial date (yyyy-MM-dd) *date only : initialDate",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "initialShift",
+              "value": "<Number>",
+              "description": "Initial date shift (days) *date only : initialShift",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "items[]",
+              "value": "<String>",
+              "description": "List items (multiple) *list only : items[]",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "allowInput",
+              "value": "<Boolean>",
+              "description": "Allow free text input *list only : allowInput",
+              "disabled": true,
+              "type": "text"
+            },
+            {
+              "key": "allowAddItem",
+              "value": "<Boolean>",
+              "description": "Allow adding items *list only : allowAddItem",
+              "disabled": true,
+              "type": "text"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -2311,7 +3414,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "Target ID"
+            }
+          ]
         },
         "body": null
       },
@@ -2323,7 +3437,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nAdds new list item for list type custom field.\nOnly administrator can call this API if the option &ldquo;Add items in adding or editing issues&rdquo; is disabled in settings.\nCalling API fails if specified custom field&rsquo;s type is not a list.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/add-list-item-for-list-type-custom-field/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/customFields/:id/items",
           "protocol": null,
@@ -2347,9 +3468,30 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "Target ID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<String>",
+              "type": "text",
+              "description": "List item name : name"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -2359,7 +3501,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\nUpdates list item for list type custom field.\nCalling API fails if specified custom field&rsquo;s type is not a list.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/update-list-item-for-list-type-custom-field/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/customFields/:id/items/:itemId",
           "protocol": null,
@@ -2384,9 +3533,35 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "Target ID"
+            },
+            {
+              "key": "itemId",
+              "value": "",
+              "description": "List item ID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<String>",
+              "description": "List item name : name (Required)",
+              "type": "text"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -2421,7 +3596,23 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "Target ID"
+            },
+            {
+              "key": "itemId",
+              "value": "",
+              "description": "List item ID"
+            }
+          ]
         },
         "body": null
       },
@@ -2475,7 +3666,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "path",
+              "value": "",
+              "description": "Directory path"
+            }
+          ]
         },
         "body": null
       },
@@ -2510,7 +3712,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "sharedFileId",
+              "value": "",
+              "description": "Shared file ID"
+            }
+          ]
         },
         "body": null
       },
@@ -2544,7 +3757,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
         "body": null
       },
@@ -2578,7 +3797,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
         "body": null
       },
@@ -2590,7 +3815,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nAdds new webhook.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/add-webhook/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/webhooks",
           "protocol": null,
@@ -2612,9 +3844,49 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<String>",
+              "type": "text",
+              "description": "Name : name"
+            },
+            {
+              "key": "description",
+              "value": "<String>",
+              "type": "text",
+              "description": "Description : description"
+            },
+            {
+              "key": "hookUrl",
+              "value": "<String>",
+              "type": "text",
+              "description": "hook URL : hookUrl"
+            },
+            {
+              "key": "allEvent",
+              "value": "<Boolean>",
+              "type": "text",
+              "description": "True to make all events notified : allEvent"
+            },
+            {
+              "key": "activityTypeIds[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Event ID to be notified : activityTypeIds[]"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -2647,7 +3919,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "webhookId",
+              "value": "",
+              "description": "Webhook ID"
+            }
+          ]
         },
         "body": null
       },
@@ -2659,7 +3942,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\nUpdates information about webhook.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/update-webhook/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/webhooks/:webhookId",
           "protocol": null,
@@ -2682,9 +3972,54 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "webhookId",
+              "value": "",
+              "description": "Webhook ID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<String>",
+              "type": "text",
+              "description": "Name : name"
+            },
+            {
+              "key": "description",
+              "value": "<String>",
+              "type": "text",
+              "description": "Description : description"
+            },
+            {
+              "key": "hookUrl",
+              "value": "<String>",
+              "type": "text",
+              "description": "hook URL : hookUrl"
+            },
+            {
+              "key": "allEvent",
+              "value": "<Boolean>",
+              "type": "text",
+              "description": "True to make all events notified : allEvent"
+            },
+            {
+              "key": "activityTypeIds[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Event ID to be notified : activityTypeIds[]"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -2717,7 +4052,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "webhookId",
+              "value": "",
+              "description": "Webhook ID"
+            }
+          ]
         },
         "body": null
       },
@@ -2749,69 +4095,69 @@
               "disabled": false
             },
             {
-              "key": "projectId[](Multiple)",
+              "key": "projectId[]",
               "value": "<Number>",
-              "description": "Project ID : projectId[](Multiple)",
+              "description": "Project ID : projectId[]",
               "disabled": false
             },
             {
-              "key": "issueTypeId[](Multiple)",
+              "key": "issueTypeId[]",
               "value": "<Number>",
-              "description": "Issue Type ID : issueTypeId[](Multiple)",
+              "description": "Issue Type ID : issueTypeId[]",
               "disabled": false
             },
             {
-              "key": "categoryId[](Multiple)",
+              "key": "categoryId[]",
               "value": "<Number>",
-              "description": "Category ID : categoryId[](Multiple)",
+              "description": "Category ID : categoryId[]",
               "disabled": false
             },
             {
-              "key": "versionId[](Multiple)",
+              "key": "versionId[]",
               "value": "<Number>",
-              "description": "Version ID : versionId[](Multiple)",
+              "description": "Version ID : versionId[]",
               "disabled": false
             },
             {
-              "key": "milestoneId[](Multiple)",
+              "key": "milestoneId[]",
               "value": "<Number>",
-              "description": "Milestone ID : milestoneId[](Multiple)",
+              "description": "Milestone ID : milestoneId[]",
               "disabled": false
             },
             {
-              "key": "statusId[](Multiple)",
+              "key": "statusId[]",
               "value": "<Number>",
-              "description": "Status IDAPI of status list for each project : statusId[](Multiple)",
+              "description": "Status IDAPI of status list for each project : statusId[]",
               "disabled": false
             },
             {
-              "key": "priorityId[](Multiple)",
+              "key": "priorityId[]",
               "value": "<Number>",
-              "description": "Priority ID : priorityId[](Multiple)",
+              "description": "Priority ID : priorityId[]",
               "disabled": false
             },
             {
-              "key": "assigneeId[](Multiple)",
+              "key": "assigneeId[]",
               "value": "<Number>",
-              "description": "Assignee ID : assigneeId[](Multiple)",
+              "description": "Assignee ID : assigneeId[]",
               "disabled": false
             },
             {
-              "key": "createdUserId[](Multiple)",
+              "key": "createdUserId[]",
               "value": "<Number>",
-              "description": "Created User ID : createdUserId[](Multiple)",
+              "description": "Created User ID : createdUserId[]",
               "disabled": false
             },
             {
-              "key": "resolutionId[](Multiple)",
+              "key": "resolutionId[]",
               "value": "<Number>",
-              "description": "Resolution ID : resolutionId[](Multiple)",
+              "description": "Resolution ID : resolutionId[]",
               "disabled": false
             },
             {
               "key": "parentChild",
               "value": "<Number>",
-              "description": "Subtasking0: All1: Exclude Child Issue2: Child Issue3: Neither Parent Issue nor Child Issue4: Parent Issue : parentChild",
+              "description": "Subtasking 0: All 1: Exclude child issues 2: Child or grandchild issues 3: Neither parent nor child issues 4: Issues that have children 5: Grandchild issues only 6: Child issues only (excluding grandchildren) 7: Top-level issues only 8: Exclude grandchild issues 9: Exclude top-level issues 10: Leaf issues only : parentChild",
               "disabled": false
             },
             {
@@ -2848,6 +4194,12 @@
               "key": "count",
               "value": "<Number>",
               "description": "number of records to retrieve(1-100) default=20 : count",
+              "disabled": false
+            },
+            {
+              "key": "expand[]",
+              "value": "<String>",
+              "description": "Additional information to include “childIssueSummary”: summary of child issues : expand[]",
               "disabled": false
             },
             {
@@ -2899,15 +4251,21 @@
               "disabled": false
             },
             {
-              "key": "id[](Multiple)",
-              "value": "<Number>",
-              "description": "Issue ID : id[](Multiple)",
+              "key": "hasDueDate",
+              "value": "<Boolean>",
+              "description": "If false, returns issues without a due date : hasDueDate",
               "disabled": false
             },
             {
-              "key": "parentIssueId[](Multiple)",
+              "key": "id[]",
               "value": "<Number>",
-              "description": "Parent Issue ID : parentIssueId[](Multiple)",
+              "description": "Issue ID : id[]",
+              "disabled": false
+            },
+            {
+              "key": "parentIssueId[]",
+              "value": "<Number>",
+              "description": "Parent Issue ID : parentIssueId[]",
               "disabled": false
             },
             {
@@ -2950,69 +4308,69 @@
               "disabled": false
             },
             {
-              "key": "projectId[](Multiple)",
+              "key": "projectId[]",
               "value": "<Number>",
-              "description": "Project ID : projectId[](Multiple)",
+              "description": "Project ID : projectId[]",
               "disabled": false
             },
             {
-              "key": "issueTypeId[](Multiple)",
+              "key": "issueTypeId[]",
               "value": "<Number>",
-              "description": "Issue Type ID : issueTypeId[](Multiple)",
+              "description": "Issue Type ID : issueTypeId[]",
               "disabled": false
             },
             {
-              "key": "categoryId[](Multiple)",
+              "key": "categoryId[]",
               "value": "<Number>",
-              "description": "Category ID : categoryId[](Multiple)",
+              "description": "Category ID : categoryId[]",
               "disabled": false
             },
             {
-              "key": "versionId[](Multiple)",
+              "key": "versionId[]",
               "value": "<Number>",
-              "description": "Version ID : versionId[](Multiple)",
+              "description": "Version ID : versionId[]",
               "disabled": false
             },
             {
-              "key": "milestoneId[](Multiple)",
+              "key": "milestoneId[]",
               "value": "<Number>",
-              "description": "Milestone ID : milestoneId[](Multiple)",
+              "description": "Milestone ID : milestoneId[]",
               "disabled": false
             },
             {
-              "key": "statusId[](Multiple)",
+              "key": "statusId[]",
               "value": "<Number>",
-              "description": "Status ID : statusId[](Multiple)",
+              "description": "Status ID : statusId[]",
               "disabled": false
             },
             {
-              "key": "priorityId[](Multiple)",
+              "key": "priorityId[]",
               "value": "<Number>",
-              "description": "Priority ID : priorityId[](Multiple)",
+              "description": "Priority ID : priorityId[]",
               "disabled": false
             },
             {
-              "key": "assigneeId[](Multiple)",
+              "key": "assigneeId[]",
               "value": "<Number>",
-              "description": "Assignee ID : assigneeId[](Multiple)",
+              "description": "Assignee ID : assigneeId[]",
               "disabled": false
             },
             {
-              "key": "createdUserId[](Multiple)",
+              "key": "createdUserId[]",
               "value": "<Number>",
-              "description": "Created User ID : createdUserId[](Multiple)",
+              "description": "Created User ID : createdUserId[]",
               "disabled": false
             },
             {
-              "key": "resolutionId[](Multiple)",
+              "key": "resolutionId[]",
               "value": "<Number>",
-              "description": "Resolution ID : resolutionId[](Multiple)",
+              "description": "Resolution ID : resolutionId[]",
               "disabled": false
             },
             {
               "key": "parentChild",
               "value": "<Number>",
-              "description": "Subtasking0: All1: Exclude Child Issue2: Child Issue3: Neither Parent Issue nor Child Issue4: Parent Issue : parentChild",
+              "description": "Subtasking 0: All 1: Exclude child issues 2: Child or grandchild issues 3: Neither parent nor child issues 4: Issues that have children 5: Grandchild issues only 6: Child issues only (excluding grandchildren) 7: Top-level issues only 8: Exclude grandchild issues 9: Exclude top-level issues 10: Leaf issues only : parentChild",
               "disabled": false
             },
             {
@@ -3100,15 +4458,21 @@
               "disabled": false
             },
             {
-              "key": "id[](Multiple)",
-              "value": "<Number>",
-              "description": "Issue ID : id[](Multiple)",
+              "key": "hasDueDate",
+              "value": "<Boolean>",
+              "description": "If false, returns issues without a due date : hasDueDate",
               "disabled": false
             },
             {
-              "key": "parentIssueId[](Multiple)",
+              "key": "id[]",
               "value": "<Number>",
-              "description": "Parent Issue ID : parentIssueId[](Multiple)",
+              "description": "Issue ID : id[]",
+              "disabled": false
+            },
+            {
+              "key": "parentIssueId[]",
+              "value": "<Number>",
+              "description": "Parent Issue ID : parentIssueId[]",
               "disabled": false
             },
             {
@@ -3130,7 +4494,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nAdds new issue.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/add-issue/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/issues",
           "protocol": null,
@@ -3152,7 +4523,107 @@
           ],
           "variable": null
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "projectId",
+              "value": "<Number>",
+              "description": "Project ID : projectId (Required)",
+              "type": "text"
+            },
+            {
+              "key": "summary",
+              "value": "<String>",
+              "type": "text",
+              "description": "Summary : summary (Required)"
+            },
+            {
+              "key": "parentIssueId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Parent Issue ID : parentIssueId"
+            },
+            {
+              "key": "description",
+              "value": "<String>",
+              "type": "text",
+              "description": "Description : description"
+            },
+            {
+              "key": "startDate",
+              "value": "<String>",
+              "type": "text",
+              "description": "Start Date (yyyy-MM-dd) : startDate"
+            },
+            {
+              "key": "dueDate",
+              "value": "<String>",
+              "type": "text",
+              "description": "Due Date (yyyy-MM-dd) : dueDate"
+            },
+            {
+              "key": "estimatedHours",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Estimated Hours : estimatedHours"
+            },
+            {
+              "key": "actualHours",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Actual Hours : actualHours"
+            },
+            {
+              "key": "issueTypeId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Issue Type ID : issueTypeId (Required)"
+            },
+            {
+              "key": "categoryId[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Category ID : categoryId[]"
+            },
+            {
+              "key": "versionId[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Version ID : versionId[]"
+            },
+            {
+              "key": "milestoneId[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Milestone ID : milestoneId[]"
+            },
+            {
+              "key": "priorityId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Priority ID : priorityId (Required)"
+            },
+            {
+              "key": "assigneeId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Assignee ID : assigneeId"
+            },
+            {
+              "key": "notifiedUserId[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Notified User ID : notifiedUserId[]"
+            },
+            {
+              "key": "attachmentId[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Attachment file ID(Post Attachment File returns) : attachmentId[]"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -3181,9 +4652,21 @@
               "value": "{{ApiKey}}",
               "description": null,
               "disabled": false
+            },
+            {
+              "key": "expand[]",
+              "value": "<String>",
+              "description": "Additional information to include “childIssueSummary”: summary of child issues : expand[]",
+              "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "Issue ID or Issue Key"
+            }
+          ]
         },
         "body": null
       },
@@ -3195,7 +4678,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\nUpdates information about issue.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/update-issue/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/issues/:issueIdOrKey",
           "protocol": null,
@@ -3216,9 +4706,127 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "Issue ID or Issue Key"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "summary",
+              "value": "<String>",
+              "type": "text",
+              "description": "Summary : summary"
+            },
+            {
+              "key": "parentIssueId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Parent Issue ID : parentIssueId"
+            },
+            {
+              "key": "description",
+              "value": "<String>",
+              "type": "text",
+              "description": "Description : description"
+            },
+            {
+              "key": "statusId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Status ID : statusId"
+            },
+            {
+              "key": "resolutionId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Resolution ID : resolutionId"
+            },
+            {
+              "key": "startDate",
+              "value": "<String>",
+              "type": "text",
+              "description": "Start Date (yyyy-MM-dd) : startDate"
+            },
+            {
+              "key": "dueDate",
+              "value": "<String>",
+              "type": "text",
+              "description": "Due Date (yyyy-MM-dd) : dueDate"
+            },
+            {
+              "key": "estimatedHours",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Estimated Hours : estimatedHours"
+            },
+            {
+              "key": "actualHours",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Actual Hours : actualHours"
+            },
+            {
+              "key": "issueTypeId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Issue Type ID : issueTypeId"
+            },
+            {
+              "key": "categoryId[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Category ID : categoryId[]"
+            },
+            {
+              "key": "versionId[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Version ID : versionId[]"
+            },
+            {
+              "key": "milestoneId[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Milestone ID : milestoneId[]"
+            },
+            {
+              "key": "priorityId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Priority ID : priorityId"
+            },
+            {
+              "key": "assigneeId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Assignee ID : assigneeId"
+            },
+            {
+              "key": "notifiedUserId[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Notified User ID : notifiedUserId[]"
+            },
+            {
+              "key": "attachmentId[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Attachment file ID(Post Attachment File returns) : attachmentId[]"
+            },
+            {
+              "key": "comment",
+              "value": "<String>",
+              "type": "text",
+              "description": "Comment : comment"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -3249,7 +4857,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "Issue ID or Issue Key"
+            }
+          ]
         },
         "body": null
       },
@@ -3307,7 +4921,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "Issue ID or Issue Key"
+            }
+          ]
         },
         "body": null
       },
@@ -3319,7 +4939,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nAdds a comment to the issue.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/add-comment/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/issues/:issueIdOrKey/comments",
           "protocol": null,
@@ -3341,9 +4968,37 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "Issue ID or Issue Key"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "content",
+              "value": "<String>",
+              "type": "text",
+              "description": "Content : content (Required)"
+            },
+            {
+              "key": "notifiedUserId[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Notified User ID : notifiedUserId[]"
+            },
+            {
+              "key": "attachmentId[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Attachment file ID(Post Attachment File returns) : attachmentId[]"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -3376,7 +5031,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "Issue ID or Issue Key"
+            }
+          ]
         },
         "body": null
       },
@@ -3411,7 +5072,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "Issue ID or Issue Key"
+            },
+            {
+              "key": "commentId",
+              "value": "",
+              "description": "Comment ID"
+            }
+          ]
         },
         "body": null
       },
@@ -3421,43 +5093,8 @@
       "name": "Delete Comment",
       "description": null,
       "request": {
-        "method": "DELETE\n",
+        "method": "DELETE",
         "description": "# Description\r\n\r\nDelete comment.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/delete-comment/",
-        "header": [],
-        "url": {
-          "raw": "{{BackLogUrl}}/api/v2/issues/:issueIdOrKey/comments/:commentId\n",
-          "protocol": null,
-          "host": [
-            "{{BackLogUrl}}"
-          ],
-          "path": [
-            "api",
-            "v2",
-            "issues",
-            ":issueIdOrKey",
-            "comments",
-            ":commentId\n"
-          ],
-          "query": [
-            {
-              "key": "apiKey",
-              "value": "{{ApiKey}}",
-              "description": null,
-              "disabled": false
-            }
-          ],
-          "variable": null
-        },
-        "body": null
-      },
-      "response": null
-    },
-    {
-      "name": "Update comment",
-      "description": null,
-      "request": {
-        "method": "PATCH",
-        "description": "# Description\r\n\r\nUpdates content of comment.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/update-comment/",
         "header": [],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/issues/:issueIdOrKey/comments/:commentId",
@@ -3481,9 +5118,83 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "Issue ID or Issue Key"
+            },
+            {
+              "key": "commentId",
+              "value": "",
+              "description": "Comment ID"
+            }
+          ]
         },
         "body": null
+      },
+      "response": null
+    },
+    {
+      "name": "Update comment",
+      "description": null,
+      "request": {
+        "method": "PATCH",
+        "description": "# Description\r\n\r\nUpdates content of comment.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/update-comment/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/issues/:issueIdOrKey/comments/:commentId",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "issues",
+            ":issueIdOrKey",
+            "comments",
+            ":commentId"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "Issue ID or Issue Key"
+            },
+            {
+              "key": "commentId",
+              "value": "",
+              "description": "Comment ID"
+            }
+          ]
+        },
+        "body": {
+          "urlencoded": [
+            {
+              "key": "content",
+              "value": "<String>",
+              "type": "text",
+              "description": "content : content"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -3517,7 +5228,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "Issue ID or Issue Key"
+            },
+            {
+              "key": "commentId",
+              "value": "",
+              "description": "Comment ID"
+            }
+          ]
         },
         "body": null
       },
@@ -3529,7 +5251,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nAdds notifications to the comment.\nOnly the user who added the comment can add notifications.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/add-comment-notification/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/issues/:issueIdOrKey/comments/:commentId/notifications",
           "protocol": null,
@@ -3553,9 +5282,30 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "Issue ID or Issue Key"
+            },
+            {
+              "key": "commentId",
+              "value": "",
+              "description": "Comment ID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "notifiedUserId[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "UserID : notifiedUserId[]"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -3587,7 +5337,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "Issue ID or Issue Key"
+            }
+          ]
         },
         "body": null
       },
@@ -3622,7 +5378,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "Issue ID or Issue Key"
+            },
+            {
+              "key": "attachmentId",
+              "value": "",
+              "description": "Attachment ID"
+            }
+          ]
         },
         "body": null
       },
@@ -3657,7 +5424,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "Issue ID or Issue Key"
+            },
+            {
+              "key": "attachmentId",
+              "value": "",
+              "description": "Attachment ID"
+            }
+          ]
         },
         "body": null
       },
@@ -3691,7 +5469,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "Issue ID or Issue Key"
+            }
+          ]
         },
         "body": null
       },
@@ -3725,7 +5509,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "Issue ID or Issue Key"
+            }
+          ]
         },
         "body": null
       },
@@ -3737,7 +5527,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nLinks shared files to issue.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/link-shared-files-to-issue/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/issues/:issueIdOrKey/sharedFiles",
           "protocol": null,
@@ -3759,9 +5556,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "Issue ID or Issue Key"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "fileId[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Shared File ID : fileId[] (Required)"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -3794,7 +5607,161 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "Issue ID or Issue Key"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "Target ID"
+            }
+          ]
+        },
+        "body": null
+      },
+      "response": null
+    },
+    {
+      "name": "Get Related Issue List",
+      "description": null,
+      "request": {
+        "method": "GET",
+        "description": "# Description\r\n\r\nReturns list of issues related to the issue.\r\n\r\n# Reference Url\r\n\r\nNot yet listed in the official reference (based on Nulab's official client backlog-js)",
+        "header": [],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/issues/:issueIdOrKey/relatedIssues",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "issues",
+            ":issueIdOrKey",
+            "relatedIssues"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "Issue ID or Issue Key"
+            }
+          ]
+        },
+        "body": null
+      },
+      "response": null
+    },
+    {
+      "name": "Add Related Issue",
+      "description": null,
+      "request": {
+        "method": "POST",
+        "description": "# Description\r\n\r\nAdds a related issue to the issue.\r\n\r\n# Reference Url\r\n\r\nNot yet listed in the official reference (based on Nulab's official client backlog-js)",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/issues/:issueIdOrKey/relatedIssues",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "issues",
+            ":issueIdOrKey",
+            "relatedIssues"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "Issue ID or Issue Key"
+            }
+          ]
+        },
+        "body": {
+          "urlencoded": [
+            {
+              "key": "targetIssueId",
+              "value": "<Number>",
+              "description": "ID of the issue to relate : targetIssueId (Required)",
+              "type": "text"
+            }
+          ],
+          "mode": "urlencoded"
+        }
+      },
+      "response": null
+    },
+    {
+      "name": "Remove Related Issue",
+      "description": null,
+      "request": {
+        "method": "DELETE",
+        "description": "# Description\r\n\r\nRemoves a related issue from the issue.\r\n\r\n# Reference Url\r\n\r\nNot yet listed in the official reference (based on Nulab's official client backlog-js)",
+        "header": [],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/issues/:issueIdOrKey/relatedIssues/:relatedIssueId",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "issues",
+            ":issueIdOrKey",
+            "relatedIssues",
+            ":relatedIssueId"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": [
+            {
+              "key": "issueIdOrKey",
+              "value": "",
+              "description": "Issue ID or Issue Key"
+            },
+            {
+              "key": "relatedIssueId",
+              "value": "",
+              "description": "Issue ID of the related issue"
+            }
+          ]
         },
         "body": null
       },
@@ -3928,7 +5895,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nAdds new Wiki page.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/add-wiki-page/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/wikis",
           "protocol": null,
@@ -3950,7 +5924,35 @@
           ],
           "variable": null
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "projectId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Project ID : projectId (Required)"
+            },
+            {
+              "key": "name",
+              "value": "<String>",
+              "type": "text",
+              "description": "Page Name : name (Required)"
+            },
+            {
+              "key": "content",
+              "value": "<String>",
+              "type": "text",
+              "description": "Content : content (Required)"
+            },
+            {
+              "key": "mailNotify",
+              "value": "<Boolean>",
+              "type": "text",
+              "description": "True make to notify by Email : mailNotify"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -3981,7 +5983,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "wikiId",
+              "value": "",
+              "description": "Wiki page ID"
+            }
+          ]
         },
         "body": null
       },
@@ -3993,7 +6001,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\nUpdates information about Wiki page.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/update-wiki-page/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/wikis/:wikiId",
           "protocol": null,
@@ -4014,9 +6029,37 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "wikiId",
+              "value": "",
+              "description": "Wiki page ID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<String>",
+              "type": "text",
+              "description": "Page Name : name"
+            },
+            {
+              "key": "content",
+              "value": "<String>",
+              "type": "text",
+              "description": "Content : content"
+            },
+            {
+              "key": "mailNotify",
+              "value": "<Boolean>",
+              "type": "text",
+              "description": "True make to notify by Email : mailNotify"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -4026,7 +6069,14 @@
       "request": {
         "method": "DELETE",
         "description": "# Description\r\n\r\nDeletes Wiki page.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/delete-wiki-page/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/wikis/:wikiId",
           "protocol": null,
@@ -4047,9 +6097,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "wikiId",
+              "value": "",
+              "description": "Wiki page ID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "mailNotify",
+              "value": "<Boolean>",
+              "type": "text",
+              "description": "True make to notify by Email : mailNotify"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -4081,7 +6147,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "wikiId",
+              "value": "",
+              "description": "Wiki page ID"
+            }
+          ]
         },
         "body": null
       },
@@ -4093,7 +6165,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nAttaches file to Wiki\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/attach-file-to-wiki/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/wikis/:wikiId/attachments",
           "protocol": null,
@@ -4115,9 +6194,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "wikiId",
+              "value": "",
+              "description": "Wiki page ID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "attachmentId[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "ID returned by send attachment API : attachmentId[]"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -4150,7 +6245,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "wikiId",
+              "value": "",
+              "description": "Wiki page ID"
+            },
+            {
+              "key": "attachmentId",
+              "value": "",
+              "description": "Attachment ID"
+            }
+          ]
         },
         "body": null
       },
@@ -4185,7 +6291,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "wikiId",
+              "value": "",
+              "description": "Wiki page ID"
+            },
+            {
+              "key": "attachmentId",
+              "value": "",
+              "description": "Attachment ID"
+            }
+          ]
         },
         "body": null
       },
@@ -4219,7 +6336,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "wikiId",
+              "value": "",
+              "description": "Wiki page ID"
+            }
+          ]
         },
         "body": null
       },
@@ -4231,7 +6354,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nLinks Shared Files to Wiki.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/link-shared-files-to-wiki/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/wikis/:wikiId/sharedFiles",
           "protocol": null,
@@ -4253,9 +6383,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "wikiId",
+              "value": "",
+              "description": "Wiki page ID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "fileId[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Shared File Id : fileId[] (Required)"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -4288,7 +6434,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "wikiId",
+              "value": "",
+              "description": "Wiki page ID"
+            },
+            {
+              "key": "id",
+              "value": "",
+              "description": "Target ID"
+            }
+          ]
         },
         "body": null
       },
@@ -4346,7 +6503,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "wikiId",
+              "value": "",
+              "description": "Wiki page ID"
+            }
+          ]
         },
         "body": null
       },
@@ -4380,7 +6543,533 @@
               "disabled": false
             }
           ],
+          "variable": [
+            {
+              "key": "wikiId",
+              "value": "",
+              "description": "Wiki page ID"
+            }
+          ]
+        },
+        "body": null
+      },
+      "response": null
+    },
+    {
+      "name": "Get Document List",
+      "description": null,
+      "request": {
+        "method": "GET",
+        "description": "# Description\r\n\r\nReturns list of documents.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/get-document-list/",
+        "header": [],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/documents",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "documents"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            },
+            {
+              "key": "projectId[]",
+              "value": "<Number>",
+              "description": "Project ID (multiple) : projectId[]",
+              "disabled": false
+            },
+            {
+              "key": "keyword",
+              "value": "<String>",
+              "description": "Keyword : keyword",
+              "disabled": false
+            },
+            {
+              "key": "sort",
+              "value": "<String>",
+              "description": "“created” or “updated” : sort",
+              "disabled": false
+            },
+            {
+              "key": "order",
+              "value": "<String>",
+              "description": "“asc” or “desc” : order",
+              "disabled": false
+            },
+            {
+              "key": "offset",
+              "value": "<Number>",
+              "description": "Offset : offset (Required)",
+              "disabled": false
+            },
+            {
+              "key": "count",
+              "value": "<Number>",
+              "description": "Number of records to retrieve (1-100) : count",
+              "disabled": false
+            }
+          ],
           "variable": null
+        },
+        "body": null
+      },
+      "response": null
+    },
+    {
+      "name": "Get Document Tree",
+      "description": null,
+      "request": {
+        "method": "GET",
+        "description": "# Description\r\n\r\nReturns the document tree of the project.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/get-document-tree/",
+        "header": [],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/documents/tree",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "documents",
+            "tree"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            },
+            {
+              "key": "projectIdOrKey",
+              "value": "<String>",
+              "description": "Project ID or Project Key : projectIdOrKey (Required)",
+              "disabled": false
+            }
+          ],
+          "variable": null
+        },
+        "body": null
+      },
+      "response": null
+    },
+    {
+      "name": "Get Document",
+      "description": null,
+      "request": {
+        "method": "GET",
+        "description": "# Description\r\n\r\nReturns information about the document.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/get-document/",
+        "header": [],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/documents/:documentId",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "documents",
+            ":documentId"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": [
+            {
+              "key": "documentId",
+              "value": "",
+              "description": "Document ID"
+            }
+          ]
+        },
+        "body": null
+      },
+      "response": null
+    },
+    {
+      "name": "Get Document Comment List",
+      "description": null,
+      "request": {
+        "method": "GET",
+        "description": "# Description\r\n\r\nReturns list of comments on the document.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/get-document-comment/",
+        "header": [],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/documents/:documentId/comments",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "documents",
+            ":documentId",
+            "comments"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": [
+            {
+              "key": "documentId",
+              "value": "",
+              "description": "Document ID"
+            }
+          ]
+        },
+        "body": null
+      },
+      "response": null
+    },
+    {
+      "name": "Get Document Attachment",
+      "description": null,
+      "request": {
+        "method": "GET",
+        "description": "# Description\r\n\r\nDownloads the attachment file of the document.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/get-document-attachments/",
+        "header": [],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/documents/:documentId/attachments/:attachmentId",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "documents",
+            ":documentId",
+            "attachments",
+            ":attachmentId"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": [
+            {
+              "key": "documentId",
+              "value": "",
+              "description": "Document ID"
+            },
+            {
+              "key": "attachmentId",
+              "value": "",
+              "description": "Attachment ID"
+            }
+          ]
+        },
+        "body": null
+      },
+      "response": null
+    },
+    {
+      "name": "Add Document Attachment",
+      "description": null,
+      "request": {
+        "method": "POST",
+        "description": "# Description\r\n\r\nAttaches a file to the document. Send the file itself in the `file` field (no prior upload is needed).\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/add-document-attachment/",
+        "header": [],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/documents/:documentId/attachments",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "documents",
+            ":documentId",
+            "attachments"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": [
+            {
+              "key": "documentId",
+              "value": "",
+              "description": "Document ID"
+            }
+          ]
+        },
+        "body": {
+          "formdata": [
+            {
+              "key": "file",
+              "contentType": "",
+              "description": "Attachment File",
+              "type": "file",
+              "src": ""
+            }
+          ],
+          "mode": "formdata"
+        }
+      },
+      "response": null
+    },
+    {
+      "name": "Add Document",
+      "description": null,
+      "request": {
+        "method": "POST",
+        "description": "# Description\r\n\r\nAdds a new document.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/add-document/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/documents",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "documents"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": null
+        },
+        "body": {
+          "urlencoded": [
+            {
+              "key": "projectId",
+              "value": "<Number>",
+              "description": "Project ID : projectId (Required)",
+              "type": "text"
+            },
+            {
+              "key": "title",
+              "value": "<String>",
+              "description": "Title : title",
+              "type": "text"
+            },
+            {
+              "key": "content",
+              "value": "<String>",
+              "description": "Content : content",
+              "type": "text"
+            },
+            {
+              "key": "emoji",
+              "value": "<String>",
+              "description": "Emoji : emoji",
+              "type": "text"
+            },
+            {
+              "key": "parentId",
+              "value": "<String>",
+              "description": "Parent document ID : parentId",
+              "type": "text"
+            },
+            {
+              "key": "addLast",
+              "value": "<Boolean>",
+              "description": "If true, adds the document at the end of its siblings : addLast",
+              "type": "text"
+            }
+          ],
+          "mode": "urlencoded"
+        }
+      },
+      "response": null
+    },
+    {
+      "name": "Update Document",
+      "description": null,
+      "request": {
+        "method": "PATCH",
+        "description": "# Description\r\n\r\nUpdates the title or emoji of the document. Specify at least one of title or emoji.\nAvailable only in spaces where the document update API is enabled.\r\n\r\n# Reference Url\r\n\r\nNot yet listed in the official reference (based on Nulab's official client backlog-js)",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/documents/:documentId",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "documents",
+            ":documentId"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": [
+            {
+              "key": "documentId",
+              "value": "",
+              "description": "Document ID"
+            }
+          ]
+        },
+        "body": {
+          "urlencoded": [
+            {
+              "key": "title",
+              "value": "<String>",
+              "description": "Title (empty string clears it) : title",
+              "type": "text"
+            },
+            {
+              "key": "emoji",
+              "value": "<String>",
+              "description": "A single emoji (empty string removes it) : emoji",
+              "type": "text"
+            }
+          ],
+          "mode": "urlencoded"
+        }
+      },
+      "response": null
+    },
+    {
+      "name": "Update Document Content",
+      "description": null,
+      "request": {
+        "method": "PATCH",
+        "description": "# Description\r\n\r\nReplaces the entire document body with Pandoc Markdown.\nAvailable only in spaces where the document update API is enabled.\r\n\r\n# Reference Url\r\n\r\nNot yet listed in the official reference (based on Nulab's official client backlog-js)",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/documents/:documentId/content",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "documents",
+            ":documentId",
+            "content"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": [
+            {
+              "key": "documentId",
+              "value": "",
+              "description": "Document ID"
+            }
+          ]
+        },
+        "body": {
+          "urlencoded": [
+            {
+              "key": "content",
+              "value": "<String>",
+              "description": "Content (Pandoc Markdown) : content (Required)",
+              "type": "text"
+            }
+          ],
+          "mode": "urlencoded"
+        }
+      },
+      "response": null
+    },
+    {
+      "name": "Delete Document",
+      "description": null,
+      "request": {
+        "method": "DELETE",
+        "description": "# Description\r\n\r\nDeletes the document.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/delete-document/",
+        "header": [],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/documents/:documentId",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "documents",
+            ":documentId"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": [
+            {
+              "key": "documentId",
+              "value": "",
+              "description": "Document ID"
+            }
+          ]
         },
         "body": null
       },
@@ -4392,7 +7081,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nAdds star.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/add-star/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/stars",
           "protocol": null,
@@ -4413,6 +7109,79 @@
             }
           ],
           "variable": null
+        },
+        "body": {
+          "urlencoded": [
+            {
+              "key": "issueId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Issue ID : issueId"
+            },
+            {
+              "key": "commentId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Comment ID : commentId"
+            },
+            {
+              "key": "wikiId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Wiki Page ID : wikiId"
+            },
+            {
+              "key": "pullRequestId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Pull request ID : pullRequestId"
+            },
+            {
+              "key": "pullRequestCommentId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Pull request comment ID : pullRequestCommentId"
+            }
+          ],
+          "mode": "urlencoded"
+        }
+      },
+      "response": null
+    },
+    {
+      "name": "Remove Star",
+      "description": null,
+      "request": {
+        "method": "DELETE",
+        "description": "# Description\r\n\r\nRemoves a star.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/remove-star/",
+        "header": [],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/stars/:starId",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "stars",
+            ":starId"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": [
+            {
+              "key": "starId",
+              "value": "",
+              "description": "Star ID"
+            }
+          ]
         },
         "body": null
       },
@@ -4586,7 +7355,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "id",
+              "value": "",
+              "description": "Target ID"
+            }
+          ]
         },
         "body": null
       },
@@ -4621,7 +7396,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
         "body": null
       },
@@ -4657,7 +7438,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "repoIdOrName",
+              "value": "",
+              "description": "Repository ID or Repository name"
+            }
+          ]
         },
         "body": null
       },
@@ -4694,27 +7486,27 @@
               "disabled": false
             },
             {
-              "key": "statusId[](Multiple)",
+              "key": "statusId[]",
               "value": "<Number>",
-              "description": "Status ID : statusId[](Multiple)",
+              "description": "Status ID : statusId[]",
               "disabled": false
             },
             {
-              "key": "assigneeId[](Multiple)",
+              "key": "assigneeId[]",
               "value": "<Number>",
-              "description": "Assignee ID : assigneeId[](Multiple)",
+              "description": "Assignee ID : assigneeId[]",
               "disabled": false
             },
             {
-              "key": "issueId[](Multiple)",
+              "key": "issueId[]",
               "value": "<Number>",
-              "description": "Issue ID : issueId[](Multiple)",
+              "description": "Issue ID : issueId[]",
               "disabled": false
             },
             {
-              "key": "createdUserId[](Multiple)",
+              "key": "createdUserId[]",
               "value": "<Number>",
-              "description": "Created User ID : createdUserId[](Multiple)",
+              "description": "Created User ID : createdUserId[]",
               "disabled": false
             },
             {
@@ -4730,7 +7522,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "repoIdOrName",
+              "value": "",
+              "description": "Repository ID or Repository name"
+            }
+          ]
         },
         "body": null
       },
@@ -4768,27 +7571,27 @@
               "disabled": false
             },
             {
-              "key": "statusId[](Multiple)",
+              "key": "statusId[]",
               "value": "<Number>",
-              "description": "Status ID : statusId[](Multiple)",
+              "description": "Status ID : statusId[]",
               "disabled": false
             },
             {
-              "key": "assigneeId[](Multiple)",
+              "key": "assigneeId[]",
               "value": "<Number>",
-              "description": "Assignee ID : assigneeId[](Multiple)",
+              "description": "Assignee ID : assigneeId[]",
               "disabled": false
             },
             {
-              "key": "issueId[](Multiple)",
+              "key": "issueId[]",
               "value": "<Number>",
-              "description": "Related issue ID : issueId[](Multiple)",
+              "description": "Related issue ID : issueId[]",
               "disabled": false
             },
             {
-              "key": "createdUserId[](Multiple)",
+              "key": "createdUserId[]",
               "value": "<Number>",
-              "description": "Created User ID : createdUserId[](Multiple)",
+              "description": "Created User ID : createdUserId[]",
               "disabled": false
             },
             {
@@ -4804,7 +7607,18 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "repoIdOrName",
+              "value": "",
+              "description": "Repository ID or Repository name"
+            }
+          ]
         },
         "body": null
       },
@@ -4816,7 +7630,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nAdds pull requests.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/add-pull-request/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests",
           "protocol": null,
@@ -4841,9 +7662,72 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "repoIdOrName",
+              "value": "",
+              "description": "Repository ID or Repository name"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "summary",
+              "value": "<String>",
+              "type": "text",
+              "description": "Summary of pull request : summary (Required)"
+            },
+            {
+              "key": "description",
+              "value": "<String>",
+              "type": "text",
+              "description": "Description of pull request : description (Required)"
+            },
+            {
+              "key": "base",
+              "value": "<String>",
+              "type": "text",
+              "description": "Branch name of merge base : base (Required)"
+            },
+            {
+              "key": "branch",
+              "value": "<String>",
+              "type": "text",
+              "description": "Name of merging branch : branch (Required)"
+            },
+            {
+              "key": "issueId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Related issue&rsquo;s ID : issueId"
+            },
+            {
+              "key": "assigneeId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Assignee&rsquo;s ID of pull request : assigneeId"
+            },
+            {
+              "key": "notifiedUserId[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "User ID to send notification when pull request is added : notifiedUserId[]"
+            },
+            {
+              "key": "attachmentId[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "ID returned by “Post Attachment File” API : attachmentId[]"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -4879,7 +7763,23 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "repoIdOrName",
+              "value": "",
+              "description": "Repository ID or Repository name"
+            },
+            {
+              "key": "number",
+              "value": "",
+              "description": "Pull request number"
+            }
+          ]
         },
         "body": null
       },
@@ -4891,7 +7791,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\nUpdates pull requests.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/update-pull-request/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests/:number",
           "protocol": null,
@@ -4917,9 +7824,65 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "repoIdOrName",
+              "value": "",
+              "description": "Repository ID or Repository name"
+            },
+            {
+              "key": "number",
+              "value": "",
+              "description": "Pull request number"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "summary",
+              "value": "<String>",
+              "type": "text",
+              "description": "Summary of pull request : summary"
+            },
+            {
+              "key": "description",
+              "value": "<String>",
+              "type": "text",
+              "description": "Description of pull request : description"
+            },
+            {
+              "key": "issueId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Related issue&rsquo;s ID : issueId"
+            },
+            {
+              "key": "assigneeId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Assignee&rsquo;s ID of pull request : assigneeId"
+            },
+            {
+              "key": "notifiedUserId[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "User ID to send notification when pull request is added : notifiedUserId[]"
+            },
+            {
+              "key": "comment",
+              "value": "<String>",
+              "type": "text",
+              "description": "Comment : comment"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -4980,7 +7943,23 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "repoIdOrName",
+              "value": "",
+              "description": "Repository ID or Repository name"
+            },
+            {
+              "key": "number",
+              "value": "",
+              "description": "Pull request number"
+            }
+          ]
         },
         "body": null
       },
@@ -4992,7 +7971,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nAdds comments on pull requests.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/add-pull-request-comment/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests/:number/comments",
           "protocol": null,
@@ -5019,9 +8005,41 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "repoIdOrName",
+              "value": "",
+              "description": "Repository ID or Repository name"
+            },
+            {
+              "key": "number",
+              "value": "",
+              "description": "Pull request number"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "content",
+              "value": "<String>",
+              "type": "text",
+              "description": "Comment : content (Required)"
+            },
+            {
+              "key": "notifiedUserId[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "User ID to send notification when comment is added : notifiedUserId[]"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -5059,7 +8077,23 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "repoIdOrName",
+              "value": "",
+              "description": "Repository ID or Repository name"
+            },
+            {
+              "key": "number",
+              "value": "",
+              "description": "Pull request number"
+            }
+          ]
         },
         "body": null
       },
@@ -5071,7 +8105,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\nUpdates pull request comment information.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/update-pull-request-comment-information/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests/:number/comments/:commentId",
           "protocol": null,
@@ -5099,9 +8140,40 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "repoIdOrName",
+              "value": "",
+              "description": "Repository ID or Repository name"
+            },
+            {
+              "key": "number",
+              "value": "",
+              "description": "Pull request number"
+            },
+            {
+              "key": "commentId",
+              "value": "",
+              "description": "Comment ID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "content",
+              "value": "<String>",
+              "type": "text",
+              "description": "Comment&rsquo;s body : content"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -5138,7 +8210,23 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "repoIdOrName",
+              "value": "",
+              "description": "Repository ID or Repository name"
+            },
+            {
+              "key": "number",
+              "value": "",
+              "description": "Pull request number"
+            }
+          ]
         },
         "body": null
       },
@@ -5178,7 +8266,28 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "repoIdOrName",
+              "value": "",
+              "description": "Repository ID or Repository name"
+            },
+            {
+              "key": "number",
+              "value": "",
+              "description": "Pull request number"
+            },
+            {
+              "key": "attachmentId",
+              "value": "",
+              "description": "Attachment ID"
+            }
+          ]
         },
         "body": null
       },
@@ -5218,7 +8327,28 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            },
+            {
+              "key": "repoIdOrName",
+              "value": "",
+              "description": "Repository ID or Repository name"
+            },
+            {
+              "key": "number",
+              "value": "",
+              "description": "Pull request number"
+            },
+            {
+              "key": "attachmentId",
+              "value": "",
+              "description": "Attachment ID"
+            }
+          ]
         },
         "body": null
       },
@@ -5288,7 +8418,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "userId",
+              "value": "",
+              "description": "User ID"
+            }
+          ]
         },
         "body": null
       },
@@ -5335,7 +8471,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "userId",
+              "value": "",
+              "description": "User ID"
+            }
+          ]
         },
         "body": null
       },
@@ -5368,7 +8510,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "watchingId",
+              "value": "",
+              "description": "Watching ID"
+            }
+          ]
         },
         "body": null
       },
@@ -5380,7 +8528,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nAdds a watching. User can add a own watching.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/add-watching/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/watchings",
           "protocol": null,
@@ -5402,7 +8557,23 @@
           ],
           "variable": null
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "issueIdOrKey",
+              "value": "<String>",
+              "type": "text",
+              "description": "Issue ID or Issue Key : issueIdOrKey (Required)"
+            },
+            {
+              "key": "note",
+              "value": "<String>",
+              "type": "text",
+              "description": "Note : note"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -5412,7 +8583,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\nUpdates a watching. User can update own note.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/update-watching/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/watchings/:watchingId",
           "protocol": null,
@@ -5433,9 +8611,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "watchingId",
+              "value": "",
+              "description": "Watching ID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "note",
+              "value": "<String>",
+              "type": "text",
+              "description": "Note : note"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -5466,7 +8660,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "watchingId",
+              "value": "",
+              "description": "Watching ID"
+            }
+          ]
         },
         "body": null
       },
@@ -5500,7 +8700,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "watchingId",
+              "value": "",
+              "description": "Watching ID"
+            }
+          ]
         },
         "body": null
       },
@@ -5534,7 +8740,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
         "body": null
       },
@@ -5546,7 +8758,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\n\n       warning\n           Deprecated API\n          This API has been deprecated and is no longer recommended for use. Please replace it with Add Project Team.\n\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/add-project-group/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/groups",
           "protocol": null,
@@ -5568,9 +8787,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "groupId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Group ID : groupId"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -5580,9 +8815,16 @@
       "request": {
         "method": "DELETE",
         "description": "# Description\r\n\r\n\n       warning\n           Deprecated API\n          This API has been deprecated and is no longer recommended for use. Please replace it with Delete Project Team.\n\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/delete-project-group/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
-          "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/groups\n",
+          "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/groups",
           "protocol": null,
           "host": [
             "{{BackLogUrl}}"
@@ -5592,7 +8834,7 @@
             "v2",
             "projects",
             ":projectIdOrKey",
-            "groups\n"
+            "groups"
           ],
           "query": [
             {
@@ -5602,9 +8844,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "groupId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Group ID : groupId"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -5636,7 +8894,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "groupId",
+              "value": "",
+              "description": "Group ID"
+            }
+          ]
         },
         "body": null
       },
@@ -5731,7 +8995,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nAdds new team.\nYou can&rsquo;t use this API at new plan space.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/add-team/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/teams",
           "protocol": null,
@@ -5753,7 +9024,23 @@
           ],
           "variable": null
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<String>",
+              "description": "Team name : name (Required)",
+              "type": "text"
+            },
+            {
+              "key": "members[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "User ID added to the group : members[]"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -5784,7 +9071,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "teamId",
+              "value": "",
+              "description": "Team ID"
+            }
+          ]
         },
         "body": null
       },
@@ -5796,7 +9089,14 @@
       "request": {
         "method": "PATCH",
         "description": "# Description\r\n\r\nUpdates information about team.\nYou can&rsquo;t use this API at new plan space.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/update-team/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/teams/:teamId",
           "protocol": null,
@@ -5817,9 +9117,31 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "teamId",
+              "value": "",
+              "description": "Team ID"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "<String>",
+              "type": "text",
+              "description": "Team Name : name"
+            },
+            {
+              "key": "members[]",
+              "value": "<Number>",
+              "type": "text",
+              "description": "User ID added to the team : members[]"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -5850,7 +9172,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "teamId",
+              "value": "",
+              "description": "Team ID"
+            }
+          ]
         },
         "body": null
       },
@@ -5884,7 +9212,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "teamId",
+              "value": "",
+              "description": "Team ID"
+            }
+          ]
         },
         "body": null
       },
@@ -5918,7 +9252,13 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
         "body": null
       },
@@ -5930,7 +9270,14 @@
       "request": {
         "method": "POST",
         "description": "# Description\r\n\r\nAdd team to project.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/add-project-team/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
           "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/teams",
           "protocol": null,
@@ -5952,9 +9299,25 @@
               "disabled": false
             }
           ],
-          "variable": null
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
         },
-        "body": null
+        "body": {
+          "urlencoded": [
+            {
+              "key": "teamId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Team ID : teamId"
+            }
+          ],
+          "mode": "urlencoded"
+        }
       },
       "response": null
     },
@@ -5964,9 +9327,16 @@
       "request": {
         "method": "DELETE",
         "description": "# Description\r\n\r\nRemoves a team from the project.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/delete-project-team/",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": null,
+            "description": null
+          }
+        ],
         "url": {
-          "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/teams\n",
+          "raw": "{{BackLogUrl}}/api/v2/projects/:projectIdOrKey/teams",
           "protocol": null,
           "host": [
             "{{BackLogUrl}}"
@@ -5976,7 +9346,55 @@
             "v2",
             "projects",
             ":projectIdOrKey",
-            "teams\n"
+            "teams"
+          ],
+          "query": [
+            {
+              "key": "apiKey",
+              "value": "{{ApiKey}}",
+              "description": null,
+              "disabled": false
+            }
+          ],
+          "variable": [
+            {
+              "key": "projectIdOrKey",
+              "value": "",
+              "description": "Project ID or Project Key"
+            }
+          ]
+        },
+        "body": {
+          "urlencoded": [
+            {
+              "key": "teamId",
+              "value": "<Number>",
+              "type": "text",
+              "description": "Team ID : teamId"
+            }
+          ],
+          "mode": "urlencoded"
+        }
+      },
+      "response": null
+    },
+    {
+      "name": "Get Rate Limit",
+      "description": null,
+      "request": {
+        "method": "GET",
+        "description": "# Description\r\n\r\nReturns the rate limit information of the API.\r\n\r\n# Reference Url\r\n\r\nhttps://developer.nulab.com/docs/backlog/api/2/get-rate-limit/",
+        "header": [],
+        "url": {
+          "raw": "{{BackLogUrl}}/api/v2/rateLimit",
+          "protocol": null,
+          "host": [
+            "{{BackLogUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "rateLimit"
           ],
           "query": [
             {
@@ -6021,7 +9439,7 @@
     {
       "id": "00000000-0000-0000-0000-000000000000",
       "key": "BackLogUrl",
-      "value": "https://cdataa.backlog.com",
+      "value": "https://YOUR_SPACE.backlog.com",
       "type": "string"
     }
   ],
